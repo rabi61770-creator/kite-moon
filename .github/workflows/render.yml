@@ -15,15 +15,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: kite/package-lock.json
 
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Install HyperFrames dependencies
         working-directory: ./kite
-        run: npm ci
+        run: npm install
 
       - name: Render video (draft quality)
         working-directory: ./kite
