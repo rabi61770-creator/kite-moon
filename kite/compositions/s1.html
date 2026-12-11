@@ -1,0 +1,130 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0b12; }
+    .st { position: absolute; inset: 0; overflow: hidden; }
+
+
+    #s1-sky { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; will-change: transform; }
+    #s1-sky img { width: 100%; height: 100%; display: block; }
+    #s1-sky::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 34px;
+      background: linear-gradient(to bottom, rgba(20, 20, 26, 0.55), rgba(20, 20, 26, 0));
+    }
+
+    .cloud { position: absolute; left: 0; width: 1920px; will-change: transform; }
+    #s1-cf { top: 520px; opacity: 0.95; }
+    #s1-cm { top: 640px; opacity: 0.8; }
+
+    #s1-title {
+      position: absolute; left: 0; top: 268px; width: 1920px; text-align: center;
+      font-family: "Archivo Black", "Arial Black", sans-serif; font-size: 118px;
+      line-height: 1.04; letter-spacing: 0.005em; will-change: transform;
+      filter: drop-shadow(6px 9px 0 rgba(58, 22, 26, 0.20)) drop-shadow(0 16px 26px rgba(40, 20, 20, 0.22));
+    }
+    #s1-title .line { white-space: nowrap; }
+    #s1-title .ltr {
+      display: inline-block; padding: 0 2px;
+      background-image: url(assets/tx/tissue_red.png); background-size: 240% 240%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      will-change: transform;
+    }
+    #s1-title .w { display: inline-block; margin: 0 0.11em; }
+    #s1-sub {
+      position: absolute; left: 0; top: 806px; width: 1920px; text-align: center;
+      font-family: "Oswald", sans-serif; font-size: 30px; letter-spacing: 0.58em;
+      color: #6b2a1e; text-transform: uppercase; opacity: 0;
+    }
+    #s1-endblack { position: absolute; inset: 0; background: #0a0b12; opacity: 0; }
+    #s1-vig {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 46% 42%, rgba(0,0,0,0) 42%, rgba(34,18,12,0.30) 100%);
+    }
+    #s1-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.09;
+      background-image: url(assets/tx/grain.png); background-size: 512px;
+      mix-blend-mode: multiply;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div class="st">
+      <div id="s1-sky">
+        <img src="assets/bg/sky_day.png" alt="" />
+      </div>
+
+      <div id="s1-cf" class="cloud"><img src="assets/bg/clouds_far.png" alt="" style="width:100%;display:block" /></div>
+      <div id="s1-cm" class="cloud"><img src="assets/bg/clouds_mid.png" alt="" style="width:100%;display:block" /></div>
+
+      <div id="s1-title">
+        <div class="line" id="s1-l1"></div>
+        <div class="line" id="s1-l2"></div>
+        <div class="line" id="s1-l3"></div>
+      </div>
+      <div id="s1-sub">a paper cut film</div>
+
+      <div id="s1-endblack"></div>
+      <div id="s1-vig"></div>
+      <div id="s1-grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var lines = ["THE KITE", "WHO WANTED", "THE MOON"];
+      var hosts = ["#s1-l1", "#s1-l2", "#s1-l3"];
+      lines.forEach(function (txt, i) {
+        var host = document.querySelector(hosts[i]);
+        txt.split(" ").forEach(function (word, wi) {
+          var w = document.createElement("span");
+          w.className = "w";
+          word.split("").forEach(function (ch) {
+            var s = document.createElement("span");
+            s.className = "ltr";
+            s.textContent = ch;
+            w.appendChild(s);
+          });
+          host.appendChild(w);
+        });
+      });
+
+      var tl = gsap.timeline({ paused: true });
+
+      // 0.0 black holds; the scissors snip is heard, then the sky sheet drops
+      // 0.4-1.9 sky sheet drops in like a curtain
+      tl.fromTo("#s1-sky", { y: -1120, rotate: -0.6 }, { y: 0, rotate: 0, duration: 1.35, ease: "power2.out" }, 0.34);
+      tl.fromTo("#s1-sky", { scale: 1.06 }, { scale: 1, duration: 1.35, ease: "power2.out" }, 0.34);
+      tl.fromTo("#s1-cf", { y: 340, opacity: 0 }, { y: 0, opacity: 0.95, duration: 0.9, ease: "power2.out" }, 0.9);
+      tl.fromTo("#s1-cm", { y: 400, opacity: 0 }, { y: 0, opacity: 0.8, duration: 1.0, ease: "power2.out" }, 1.15);
+
+      // 1.6-2.6 torn clouds pop up one by one with a paper wobble
+      ["#s1-cf", "#s1-cm"].forEach(function (sel, i) {
+        tl.fromTo(sel, { scaleY: 0.86 }, { scaleY: 1, duration: 0.5, ease: "back.out(3)" }, 1.6 + i * 0.42);
+      });
+
+      // 2.85-5.05 title letters drop and land
+      var letters = gsap.utils.toArray("#s1-title .ltr");
+      letters.forEach(function (el, i) {
+        var t = 2.85 + i * 0.055;
+        tl.fromTo(el, { y: -300, opacity: 0, rotate: -9 },
+          { y: 0, opacity: 1, rotate: 0, duration: 0.42, ease: "back.out(2.2)" }, t);
+        // 1-2 frame paper wobble on landing
+        tl.to(el, { rotate: 2.2, duration: 0.06, ease: "steps(2)" }, t + 0.42);
+        tl.to(el, { rotate: 0, duration: 0.08, ease: "steps(2)" }, t + 0.50);
+      });
+      tl.fromTo("#s1-sub", { opacity: 0, y: 16 }, { opacity: 0.9, y: 0, duration: 0.7, ease: "power2.out" }, 3.85);
+
+      // 5.2 held title, then the gust
+      tl.to("#s1-title", { x: 50, duration: 0.22, ease: "sine.inOut" }, 5.30);
+      tl.to("#s1-sub", { opacity: 0, duration: 0.22 }, 5.66);
+      tl.to("#s1-title", { x: 1780, rotate: 7, opacity: 0, duration: 1.05, ease: "power3.in" }, 5.52);
+      tl.to("#s1-cf", { x: -1620, y: 90, duration: 1.1, ease: "power2.in" }, 5.50);
+      tl.to("#s1-cm", { x: -1900, y: 150, duration: 1.2, ease: "power2.in" }, 5.54);
+
+      // sky sheet lifts, back to black for the rooftop cut
+      tl.to("#s1-sky", { y: -1140, duration: 0.9, ease: "power2.inOut" }, 6.30);
+      tl.to("#s1-endblack", { opacity: 1, duration: 0.3 }, 6.90);
+
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

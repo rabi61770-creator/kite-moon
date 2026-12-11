@@ -1,0 +1,239 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0b12; }
+    .st { position: absolute; inset: 0; overflow: hidden; }
+
+    .world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; will-change: transform; transform-origin: 0 0; }
+    .pl { position: absolute; left: 0; width: 1920px; }
+    .pl img { display: block; width: 100%; }
+
+    #s2-sky { top: 0; height: 1080px; }
+    #s2-sky img { height: 1080px; object-fit: cover; }
+    #s2-sun {
+      position: absolute; left: 210px; top: 40px; width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(255,238,196,0.55), rgba(255,226,150,0.12) 45%, rgba(255,220,140,0) 70%);
+    }
+    #s2-moon { position: absolute; left: 1250px; top: 100px; width: 300px; opacity: 0.24; filter: blur(1px) brightness(1.35); }
+    #s2-cf { top: 300px; opacity: 0.9; }
+    #s2-hills { top: 330px; }
+    #s2-vill { top: 432px; }
+    #s2-roof { top: 700px; }
+
+    /* ---------------- Laal kite rig ---------------- */
+    .kite { position: absolute; left: 0; top: 0; width: 470px; height: 590px; transform-origin: 235px 300px; }
+    .kite .kbody { position: absolute; left: 0; top: 0; width: 470px; display: block; }
+    .kite .keye { position: absolute; width: 80px; top: 186px; opacity: 0; }
+    .kite .e-l { left: 146px; }
+    .kite .e-r { left: 250px; }
+    .kite .e-open { opacity: 1; }
+    .tail { position: absolute; left: 137px; top: 566px; width: 190px; height: 10px; transform-origin: 95px 0; }
+    .tail .ts { position: absolute; left: 0; width: 118px; display: block; transform-origin: 59px 12px; }
+
+    /* ---------------- Meera rig ---------------- */
+    .meera { position: absolute; left: 0; top: 0; width: 360px; height: 610px; transform-origin: 180px 598px; }
+    .meera img { position: absolute; display: block; }
+    .m-braid { width: 74px; top: 116px; }
+    .mb-l { left: 40px; }
+    .mb-r { left: 208px; }
+    .m-body { width: 320px; left: 20px; top: 222px; }
+    .m-head { width: 214px; left: 68px; top: 26px; }
+    .m-arm { width: 86px; top: 238px; }
+    .ma-l { left: 4px; transform-origin: 44px 12px; }
+    .ma-r { left: 236px; transform-origin: 44px 12px; }
+    .m-hand { width: 70px; top: 418px; }
+    .mh-l { left: -14px; }
+    .mh-r { left: 250px; }
+    .m-mouth { width: 56px; left: 148px; top: 202px; opacity: 0; }
+    .mm-smile { opacity: 1; }
+
+    #s2-line { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    #s2-clothes { position: absolute; left: 1040px; top: 226px; width: 1010px; opacity: 0.98; }
+    #s2-pot { position: absolute; left: 1592px; top: 742px; width: 232px; }
+    #s2-garland { position: absolute; left: -40px; top: -46px; width: 2000px; filter: blur(2.2px) drop-shadow(4px 10px 10px rgba(60,30,10,0.28)); }
+    #s2-vig {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 38% 40%, rgba(0,0,0,0) 46%, rgba(60,26,10,0.28) 100%);
+    }
+    #s2-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.1;
+      background-image: url(assets/tx/grain.png); background-size: 512px; mix-blend-mode: multiply; }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div class="st">
+      <div class="world" id="s2-world">
+        <div id="s2-sky" class="pl"><img src="assets/bg/sky_day.png" alt="" /></div>
+        <div id="s2-sun"></div>
+        <div id="s2-moon" class="pl"><img src="assets/tx/moon.png" alt="" /></div>
+        <div id="s2-cf" class="pl"><img src="assets/bg/clouds_far.png" alt="" /></div>
+        <div id="s2-hills" class="pl"><img src="assets/bg/hills_far.png" alt="" /></div>
+        <div id="s2-vill" class="pl"><img src="assets/bg/village_day.png" alt="" /></div>
+        <div id="s2-roof" class="pl"><img src="assets/bg/roof.png" alt="" /></div>
+
+        <svg id="s2-line" viewBox="0 0 1920 1080">
+          <line id="s2-thread" x1="672" y1="792" x2="780" y2="740" stroke="#faf8f2" stroke-width="2.4"
+                stroke-linecap="round" opacity="0.9" />
+        </svg>
+
+        <img id="s2-clothes" src="assets/props/clothesline.png" alt="" />
+        <img id="s2-pot" src="assets/tx/pot.png" alt="" />
+
+        <div id="s2-meera"></div>
+        <div id="s2-kite"></div>
+      </div>
+      <img id="s2-garland" src="assets/tx/garland.png" alt="" />
+      <div id="s2-vig"></div>
+      <div id="s2-grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function kiteRig(id, patched) {
+        var bows = ["yellow", "plain1", "blue", "plain2", "green", "tip"];
+        var tail = "";
+        for (var i = 0; i < 6; i++) {
+          tail += '<img class="ts ts' + i + '" src="assets/ch/tail_' + bows[i] + '.png" style="top:' + (i * 108) + 'px">';
+        }
+        var eyes = "";
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          ["l", "r"].forEach(function (s) {
+            eyes += '<img class="keye e-' + k + ' e-' + s + '" src="assets/ch/eye_' + k + '.png">';
+          });
+        });
+        return '<div class="kite" id="' + id + '">' +
+          '<img class="kbody" src="assets/ch/' + (patched ? "laal_patched" : "laal_body") + '.png">' +
+          eyes + '<div class="tail">' + tail + '</div></div>';
+      }
+
+      function meeraRig(id, lh, rh) {
+        return '<div class="meera" id="' + id + '">' +
+          '<img class="m-braid mb-l" src="assets/ch/meera_braid.png">' +
+          '<img class="m-braid mb-r" src="assets/ch/meera_braid_r.png">' +
+          '<img class="m-arm ma-l" src="assets/ch/meera_arm.png">' +
+          '<img class="m-arm ma-r" src="assets/ch/meera_arm_r.png">' +
+          '<img class="m-body" src="assets/ch/meera_body.png">' +
+          '<img class="m-head" src="assets/ch/meera_head.png">' +
+          '<img class="m-hand mh-l" src="assets/ch/hand_' + (lh || "open") + '.png">' +
+          '<img class="m-hand mh-r" src="assets/ch/hand_' + (rh || "open") + '.png">' +
+          '<img class="m-mouth mm-smile" src="assets/ch/mouth_smile.png">' +
+          '<img class="m-mouth mm-open" src="assets/ch/mouth_open.png">' +
+          '<img class="m-mouth mm-frown" src="assets/ch/mouth_frown.png">' +
+          '</div>';
+      }
+
+      document.getElementById("s2-kite").outerHTML = kiteRig("s2-kite", false);
+      document.getElementById("s2-meera").outerHTML = meeraRig("s2-meera", "open", "hold");
+
+      var kit = document.getElementById("s2-kite");
+      var mee = document.getElementById("s2-meera");
+      var w = document.getElementById("s2-world");
+      var tl = gsap.timeline({ paused: true });
+
+      function eyes(kind, t) {
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          tl.to(kit.querySelectorAll(".e-" + k), { opacity: k === kind ? 1 : 0, duration: 0 }, t);
+        });
+      }
+
+      // ---------------- camera: pan down out of the sky
+      gsap.set(w, { scale: 1, x: 0, y: -230 });
+      gsap.set(mee, { x: -420, y: 470, scale: 0.72 });
+      gsap.set(kit, { x: 520, y: 760, scale: 0.9, rotation: -4 });
+      gsap.set("#s2-roof", { y: 150 });
+      gsap.set("#s2-vill", { y: 120 });
+      gsap.set("#s2-hills", { y: 90 });
+      gsap.set("#s2-cf", { y: 70 });
+      gsap.set("#s2-clothes", { y: -330 });
+      gsap.set("#s2-pot", { scale: 0, transformOrigin: "50% 100%" });
+
+      tl.fromTo(w, { y: -230 }, { y: 0, duration: 2.35, ease: "power2.inOut" }, 0);
+      tl.fromTo("#s2-hills", { y: 90 }, { y: 0, duration: 1.9, ease: "power2.out" }, 0.28);
+      tl.fromTo("#s2-vill", { y: 120 }, { y: 0, duration: 1.9, ease: "power2.out" }, 0.52);
+      tl.fromTo("#s2-roof", { y: 150 }, { y: 0, duration: 1.9, ease: "power2.out" }, 0.74);
+      tl.fromTo("#s2-cf", { y: 70 }, { y: 0, duration: 2.1, ease: "power2.out" }, 0.2);
+
+      // clothes line drops, pot pops up, garland drifts in
+      tl.fromTo("#s2-clothes", { y: -330 }, { y: 0, duration: 0.85, ease: "back.out(1.6)" }, 1.25);
+      tl.to("#s2-clothes", { rotate: 1.4, duration: 0.5, ease: "sine.inOut", transformOrigin: "50% 0%" }, 2.2);
+      tl.to("#s2-clothes", { rotate: 0, duration: 0.5, ease: "sine.inOut" }, 2.75);
+      tl.fromTo("#s2-pot", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2.4)" }, 1.55);
+      tl.to("#s2-pot", { scale: 1.02, duration: 0.12, ease: "steps(2)" }, 2.06);
+      tl.to("#s2-pot", { scale: 1, duration: 0.16, ease: "steps(2)" }, 2.18);
+      tl.fromTo("#s2-garland", { y: -80, x: -60 }, { y: 0, x: 0, duration: 1.2, ease: "power3.out" }, 0.9);
+
+      // ---------------- Meera runs in, braids bouncing
+      tl.fromTo(mee, { x: -420 }, { x: 470, duration: 1.15, ease: "steps(9)" }, 2.3);
+      for (var b = 0; b < 9; b++) {
+        tl.to(mee, { y: 470 + (b % 2 ? 5 : -4), duration: 0.13, ease: "steps(1)" }, 2.3 + b * 0.128);
+      }
+      tl.to(mee, { y: 470, duration: 0.12 }, 3.46);
+      tl.to(mee.querySelector(".mb-l"), { rotate: -9, duration: 0.7, ease: "sine.inOut" }, 2.3);
+      tl.to(mee.querySelector(".mb-r"), { rotate: 9, duration: 0.7, ease: "sine.inOut" }, 2.34);
+      tl.to(mee.querySelector(".mb-l"), { rotate: 4, duration: 0.45, ease: "sine.inOut" }, 3.05);
+      tl.to(mee.querySelector(".mb-r"), { rotate: -4, duration: 0.45, ease: "sine.inOut" }, 3.08);
+
+      // camera pushes to Meera
+      tl.to(w, { scale: 1.3, x: 41, y: -332, duration: 1.6, ease: "power2.inOut" }, 2.45);
+
+      // wind-up, throw
+      tl.to(mee.querySelector(".ma-r"), { rotate: -62, duration: 0.34, ease: "power2.out" }, 3.12);
+      tl.to(mee.querySelector(".ma-l"), { rotate: 30, duration: 0.34, ease: "power2.out" }, 3.12);
+      tl.to(mee.querySelector(".ma-r"), { rotate: -128, duration: 0.22, ease: "power3.out" }, 3.46);
+      tl.to(mee.querySelector(".ma-l"), { rotate: 18, duration: 0.22, ease: "power3.out" }, 3.46);
+      tl.to(mee.querySelector(".mb-l"), { rotate: -12, duration: 0.3, ease: "back.out(2)" }, 3.52);
+      tl.to(mee.querySelector(".mb-r"), { rotate: 12, duration: 0.3, ease: "back.out(2)" }, 3.56);
+      tl.to(mee.querySelector(".ma-r"), { rotate: -14, duration: 0.7, ease: "sine.inOut" }, 3.74);
+      tl.to(mee.querySelector(".ma-l"), { rotate: 6, duration: 0.7, ease: "sine.inOut" }, 3.74);
+
+      // ---------------- Laal flies
+      eyes("open", 0);
+      tl.to(kit, { x: 760, y: 560, duration: 0.5, ease: "power2.out" }, 3.6);
+      tl.to(kit, { x: 1010, y: 330, duration: 0.6, ease: "power2.out" }, 4.1);
+      eyes("wide", 4.1);
+      tl.to(kit, { rotation: 10, duration: 0.25, ease: "steps(3)" }, 4.1);
+      tl.to(kit, { x: 1210, y: 286, duration: 0.65, ease: "sine.inOut" }, 4.7);
+      tl.to(kit, { rotation: -7, duration: 0.65, ease: "sine.inOut" }, 4.7);
+      tl.to(kit, { x: 1330, y: 372, duration: 0.75, ease: "sine.inOut" }, 5.35);
+      tl.to(kit, { rotation: 8, duration: 0.75, ease: "sine.inOut" }, 5.35);
+      tl.to(kit, { x: 1120, y: 300, duration: 0.85, ease: "sine.inOut" }, 6.1);
+      tl.to(kit, { rotation: -6, duration: 0.85, ease: "sine.inOut" }, 6.1);
+      tl.to(kit, { x: 1256, y: 228, duration: 0.8, ease: "sine.inOut" }, 6.95);
+      tl.to(kit, { rotation: 0, duration: 0.45, ease: "sine.inOut" }, 7.75);
+      tl.to(kit, { y: 258, duration: 0.9, ease: "sine.inOut" }, 7.75);
+
+      // thread follows the kite
+      var th = document.getElementById("s2-thread");
+      tl.to(th, { attr: { x2: 880, y2: 690 }, duration: 0.5, ease: "power2.out" }, 3.6);
+      tl.to(th, { attr: { x2: 1040, y2: 520 }, duration: 0.6, ease: "power2.out" }, 4.1);
+      tl.to(th, { attr: { x2: 1240, y2: 490 }, duration: 0.65, ease: "sine.inOut" }, 4.7);
+      tl.to(th, { attr: { x2: 1360, y2: 570 }, duration: 0.75, ease: "sine.inOut" }, 5.35);
+      tl.to(th, { attr: { x2: 1148, y2: 505 }, duration: 0.85, ease: "sine.inOut" }, 6.1);
+      tl.to(th, { attr: { x2: 1290, y2: 440 }, duration: 0.8, ease: "sine.inOut" }, 6.95);
+
+      // tail wags, then stops dead when it sees the moon
+      var segs = kit.querySelectorAll(".ts");
+      for (var s = 0; s < 6; s++) {
+        tl.to(segs[s], { rotation: s % 2 ? -15 : 15, duration: 0.28, ease: "sine.inOut", repeat: 3, yoyo: true }, 4.2 + s * 0.05);
+        tl.to(segs[s], { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 8.6 + s * 0.03);
+      }
+
+      // camera: follow, then close on the eyes
+      tl.to(w, { scale: 1.16, x: -300, y: 40, duration: 1.4, ease: "power2.inOut" }, 4.5);
+      tl.to(w, { scale: 1.55, x: -1289, y: -266, duration: 1.6, ease: "power2.inOut" }, 7.9);
+      tl.to(kit, { x: 1266, y: 246, duration: 0.7, ease: "sine.inOut" }, 8.65);
+      eyes("half", 9.9);
+      eyes("open", 10.35);
+
+      // moon glow pulses gently
+      tl.fromTo("#s2-moon", { opacity: 0.22 }, { opacity: 0.3, duration: 2.2, ease: "sine.inOut" }, 7.9);
+
+      // pull back for the end of the scene
+      tl.to(w, { scale: 1.0, x: 0, y: -40, duration: 2.0, ease: "power2.inOut" }, 10.9);
+      tl.to(kit, { x: 1316, y: 330, duration: 2.0, ease: "sine.inOut" }, 10.9);
+      tl.to("#s2-garland", { x: 26, duration: 1.4, ease: "sine.inOut" }, 11.2);
+      tl.to("#s2-garland", { x: -10, duration: 1.4, ease: "sine.inOut" }, 12.6);
+
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

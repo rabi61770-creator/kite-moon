@@ -1,0 +1,201 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #12162e; }
+    .st { position: absolute; inset: 0; overflow: hidden; }
+    .world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; will-change: transform; transform-origin: 0 0; }
+    .pl { position: absolute; left: 0; width: 1920px; }
+    .pl img { display: block; width: 100%; }
+
+    #s3-dusk { top: 0; height: 1080px; }
+    #s3-dusk img { height: 1080px; object-fit: cover; }
+    #s3-night { top: 0; height: 1080px; opacity: 0; }
+    #s3-night img { height: 1080px; object-fit: cover; }
+    #s3-vill { top: 440px; }
+    #s3-roof { top: 706px; }
+
+    #s3-halo {
+      position: absolute; left: 980px; top: -150px; width: 880px; height: 880px;
+      background: radial-gradient(circle, rgba(214,222,236,0.34), rgba(180,196,226,0.12) 42%, rgba(140,160,200,0) 68%);
+    }
+    #s3-moon { position: absolute; left: 1182px; top: 58px; width: 430px; filter: brightness(1.06); }
+
+    .star { position: absolute; width: 46px; transform-origin: 50% 50%; }
+    #s3-win { position: absolute; left: 176px; top: 690px; width: 300px; }
+    #s3-glow {
+      position: absolute; left: 96px; top: 610px; width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(242,158,76,0.30), rgba(242,158,76,0) 66%);
+    }
+
+    .kite { position: absolute; left: 0; top: 0; width: 470px; height: 590px; transform-origin: 235px 300px; }
+    .kite .kbody { position: absolute; left: 0; top: 0; width: 470px; display: block; }
+    .kite .keye { position: absolute; width: 80px; top: 186px; opacity: 0; }
+    .kite .e-l { left: 146px; }
+    .kite .e-r { left: 250px; }
+    .kite .e-open { opacity: 1; }
+    .tail { position: absolute; left: 137px; top: 566px; width: 190px; height: 10px; transform-origin: 95px 0; }
+    .tail .ts { position: absolute; left: 0; width: 118px; display: block; transform-origin: 59px 12px; }
+
+    #s3-pot { position: absolute; left: 1546px; top: 764px; width: 246px; }
+    #s3-line { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+
+    #s3-bubblewrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; transform-origin: 700px 720px; }
+    #s3-bubglow {
+      position: absolute; left: 470px; top: 40px; width: 940px; height: 800px;
+      background: radial-gradient(circle, rgba(214,222,236,0.34), rgba(190,205,230,0) 62%);
+      opacity: 0;
+    }
+    #s3-bubble { position: absolute; left: 560px; top: 96px; width: 760px; }
+
+    #s3-vig { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 62% 34%, rgba(0,0,0,0) 40%, rgba(6,8,26,0.55) 100%); }
+    #s3-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.1;
+      background-image: url(assets/tx/grain.png); background-size: 512px; mix-blend-mode: multiply; }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="st">
+      <div class="world" id="s3-world">
+        <div id="s3-dusk" class="pl"><img src="assets/bg/sky_dusk.png" alt="" /></div>
+        <div id="s3-night" class="pl"><img src="assets/bg/sky_night.png" alt="" /></div>
+        <div id="s3-halo"></div>
+        <img id="s3-moon" src="assets/tx/moon.png" alt="" />
+        <div id="s3-stars"></div>
+        <div id="s3-vill" class="pl"><img src="assets/bg/village_night_base.png" alt="" /></div>
+        <div id="s3-roof" class="pl"><img src="assets/bg/roof.png" alt="" /></div>
+        <div id="s3-glow"></div>
+        <img id="s3-win" src="assets/props/window_lit.png" alt="" />
+        <img id="s3-pot" src="assets/tx/pot.png" alt="" />
+        <svg id="s3-line" viewBox="0 0 1920 1080">
+          <line id="s3-thread" x1="1652" y1="832" x2="1420" y2="700" stroke="#f4f1e6" stroke-width="2.2"
+                stroke-linecap="round" opacity="0.85" />
+        </svg>
+        <div id="s3-kite"></div>
+        <div id="s3-bubblewrap">
+          <div id="s3-bubglow"></div>
+          <img id="s3-bubble" src="assets/ch/bubble.png" alt="" />
+        </div>
+      </div>
+      <div id="s3-vig"></div>
+      <div id="s3-grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function kiteRig(id) {
+        var bows = ["yellow", "plain1", "blue", "plain2", "green", "tip"];
+        var tail = "";
+        for (var i = 0; i < 6; i++) {
+          tail += '<img class="ts ts' + i + '" src="assets/ch/tail_' + bows[i] + '.png" style="top:' + (i * 108) + 'px">';
+        }
+        var eyes = "";
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          ["l", "r"].forEach(function (s) {
+            eyes += '<img class="keye e-' + k + ' e-' + s + '" src="assets/ch/eye_' + k + '.png">';
+          });
+        });
+        return '<div class="kite" id="' + id + '">' +
+          '<img class="kbody" src="assets/ch/laal_body.png">' + eyes +
+          '<div class="tail">' + tail + '</div></div>';
+      }
+      document.getElementById("s3-kite").outerHTML = kiteRig("s3-kite");
+
+      // stars
+      var starSpots = [[120, 120, 34], [300, 78, 26], [470, 180, 30], [640, 96, 24], [760, 250, 34],
+        [905, 150, 22], [1040, 300, 28], [1180, 190, 26], [1620, 140, 34], [1740, 260, 28],
+        [1830, 90, 24], [420, 320, 22], [1500, 330, 24], [820, 420, 20], [260, 250, 20], [1700, 430, 22]];
+      var sh = "";
+      starSpots.forEach(function (p, i) {
+        sh += '<img class="star st' + i + '" src="assets/tx/' + (i % 3 === 0 ? "star_big" : "star") +
+          '.png" style="left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px">';
+      });
+      document.getElementById("s3-stars").innerHTML = sh;
+
+      var kit = document.getElementById("s3-kite");
+      var w = document.getElementById("s3-world");
+      var th = document.getElementById("s3-thread");
+      var bub = document.getElementById("s3-bubblewrap");
+      var tl = gsap.timeline({ paused: true });
+
+      function eyes(kind, t) {
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          tl.to(kit.querySelectorAll(".e-" + k), { opacity: k === kind ? 1 : 0, duration: 0 }, t);
+        });
+      }
+
+      gsap.set(kit, { x: 1160, y: 438, scale: 0.62, rotation: -9 });
+      gsap.set(w, { y: 0, scale: 1 });
+      gsap.set(bub, { scale: 0.12, opacity: 0, y: 240 });
+
+      // sky cross-fade to indigo
+      tl.fromTo("#s3-night", { opacity: 0 }, { opacity: 1, duration: 1.5, ease: "sine.inOut" }, 0.05);
+      tl.fromTo("#s3-halo", { opacity: 0 }, { opacity: 1, duration: 1.8, ease: "sine.inOut" }, 0.5);
+      tl.fromTo("#s3-moon", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.6, ease: "sine.out" }, 0.6);
+
+      // stars pop in one by one and twinkle
+      var stars = gsap.utils.toArray("#s3-stars .star");
+      stars.forEach(function (el, i) {
+        var t = 0.9 + i * 0.1;
+        tl.fromTo(el, { opacity: 0, scale: 0.2, rotate: -20 },
+          { opacity: 1, scale: 1, rotate: 0, duration: 0.26, ease: "back.out(3)" }, t);
+        tl.to(el, { scale: 0.82, duration: 0.5, ease: "steps(2)" }, 2.4 + (i % 5) * 0.4);
+        tl.to(el, { scale: 1, duration: 0.5, ease: "steps(2)" }, 2.7 + (i % 5) * 0.4);
+      });
+
+      // moon glow pulse
+      tl.to("#s3-halo", { scale: 1.05, duration: 2.2, ease: "sine.inOut", transformOrigin: "50% 50%" }, 2.2);
+      tl.to("#s3-halo", { scale: 1, duration: 2.2, ease: "sine.inOut" }, 4.4);
+
+      // lantern window glow (Meera gone inside)
+      tl.fromTo("#s3-glow", { opacity: 0.55 }, { opacity: 0.95, duration: 1.5, ease: "sine.inOut" }, 1.2);
+      tl.to("#s3-glow", { opacity: 0.7, duration: 1.6, ease: "sine.inOut" }, 2.7);
+      tl.to("#s3-glow", { opacity: 1, duration: 1.6, ease: "sine.inOut" }, 4.3);
+
+      // camera: tilt up, then creep toward the kite
+      tl.to(w, { scale: 1.1, y: 46, duration: 3.0, ease: "power2.inOut" }, 0.4);
+      tl.to(w, { scale: 1.18, x: -120, y: 30, duration: 2.6, ease: "power2.inOut" }, 4.2);
+      tl.to(w, { scale: 1.08, x: -40, y: 8, duration: 2.6, ease: "power2.inOut" }, 8.4);
+
+      // three tugs on the thread
+      eyes("open", 0);
+      tl.to(kit, { x: 1128, y: 336, rotation: -16, duration: 0.34, ease: "power3.out" }, 3.3);
+      tl.to(th, { attr: { x2: 1430, y2: 610 }, duration: 0.34, ease: "power3.out" }, 3.3);
+      tl.to(kit, { x: 1160, y: 438, rotation: -9, duration: 0.75, ease: "sine.inOut" }, 3.64);
+      tl.to(th, { attr: { x2: 1420, y2: 700 }, duration: 0.75, ease: "sine.inOut" }, 3.64);
+
+      tl.to(kit, { x: 1130, y: 330, rotation: -18, duration: 0.3, ease: "power3.out" }, 4.39);
+      tl.to(th, { attr: { x2: 1434, y2: 604 }, duration: 0.3, ease: "power3.out" }, 4.39);
+      tl.to(kit, { x: 1160, y: 438, rotation: -9, duration: 0.72, ease: "sine.inOut" }, 4.69);
+      tl.to(th, { attr: { x2: 1420, y2: 700 }, duration: 0.72, ease: "sine.inOut" }, 4.69);
+
+      tl.to("#s3-pot", { rotation: -5, duration: 0.2, ease: "steps(2)", transformOrigin: "50% 96%" }, 5.36);
+      tl.to("#s3-pot", { rotation: 3, duration: 0.16, ease: "steps(2)" }, 5.56);
+      tl.to("#s3-pot", { rotation: 0, duration: 0.24 }, 5.72);
+      tl.to(kit, { x: 1104, y: 288, rotation: -22, duration: 0.4, ease: "power4.out" }, 5.41);
+      tl.to(kit, { x: 1116, y: 330, duration: 0.5, ease: "sine.inOut" }, 5.81);
+      tl.to(kit, { rotation: -14, duration: 0.5, ease: "sine.inOut" }, 5.81);
+
+      // dream bubble rises, glows silver, pops
+      eyes("wide", 6.0);
+      tl.to(bub, { y: 0, scale: 1, opacity: 1, duration: 1.0, ease: "back.out(1.7)" }, 6.0);
+      tl.to("#s3-bubglow", { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 6.85);
+      tl.to("#s3-bubble", { scale: 1.03, duration: 0.9, ease: "sine.inOut", transformOrigin: "50% 50%" }, 6.9);
+      tl.to("#s3-bubglow", { opacity: 0.55, duration: 0.5, ease: "sine.inOut" }, 7.9);
+      tl.to("#s3-bubble", { filter: "brightness(1.5)", duration: 0.22 }, 8.0);
+      tl.to("#s3-bubble", { filter: "brightness(1)", duration: 0.2 }, 8.22);
+      tl.to(bub, { scale: 1.14, opacity: 0, duration: 0.22, ease: "power2.in" }, 8.42);
+      tl.to("#s3-bubglow", { opacity: 0, duration: 0.2 }, 8.42);
+      tl.to(kit, { rotation: -8, duration: 0.5, ease: "back.out(1.5)" }, 8.6);
+
+      // tail: lifted with hope, then droops a little as the bubble pops
+      var segs = kit.querySelectorAll(".ts");
+      for (var s = 0; s < 6; s++) {
+        tl.fromTo(segs[s], { rotation: s % 2 ? 6 : -6 }, { rotation: s % 2 ? -12 : 12, duration: 2.4, ease: "sine.inOut" }, 1.2 + s * 0.06);
+        tl.to(segs[s], { rotation: s % 2 ? 4 : -4, duration: 2.2, ease: "sine.inOut" }, 6.0 + s * 0.05);
+      }
+      eyes("half", 9.6);
+
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

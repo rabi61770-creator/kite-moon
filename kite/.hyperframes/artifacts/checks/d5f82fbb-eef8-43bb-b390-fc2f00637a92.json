@@ -1,0 +1,2252 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/root/.buddy/work/chats/create-an-animation-on-the-given-d24797/kite/compositions/s5.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 3 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/root/.buddy/work/chats/create-an-animation-on-the-given-d24797/kite/compositions/s5.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      }
+    ],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 49,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.278,
+        "selector": "#s1-cf",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": 520,
+          "right": 1920,
+          "bottom": 1220,
+          "width": 1920,
+          "height": 700
+        },
+        "containerSelector": "#s1 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 140
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1.html",
+        "bbox": {
+          "x": 0,
+          "y": 520,
+          "width": 1920,
+          "height": 700
+        },
+        "firstSeen": 5.278,
+        "lastSeen": 5.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.278
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.278,
+        "selector": "#s1-cm",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": 640,
+          "right": 1920,
+          "bottom": 1540,
+          "width": 1920,
+          "height": 900
+        },
+        "containerSelector": "#s1 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 460
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1.html",
+        "bbox": {
+          "x": 0,
+          "y": 640,
+          "width": 1920,
+          "height": 900
+        },
+        "firstSeen": 5.278,
+        "lastSeen": 5.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.278
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-world",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -300,
+          "top": 40,
+          "right": 1927.2,
+          "bottom": 1292.8,
+          "width": 2227.2,
+          "height": 1252.8
+        },
+        "containerSelector": "#s2 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 300,
+          "right": 7.2,
+          "bottom": 212.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": -300,
+          "y": 40,
+          "width": 2227.2,
+          "height": 1252.8
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-garland",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40,
+          "top": -46,
+          "right": 1960,
+          "bottom": 354,
+          "width": 2000,
+          "height": 400
+        },
+        "containerSelector": "#s2 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40,
+          "top": 46
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s2-garland",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": -40,
+          "y": -46,
+          "width": 2000,
+          "height": 400
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-kite > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1356.21,
+          "top": 926.77,
+          "right": 1493.35,
+          "bottom": 1081.27,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "containerSelector": "#s2-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1356.21,
+          "top": 919.08,
+          "right": 1554.59,
+          "bottom": 949.77,
+          "width": 198.39,
+          "height": 30.69
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 1356.21,
+          "y": 926.77,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-kite > div:nth-of-type(1) > img:nth-of-type(2)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1367.74,
+          "top": 1038.93,
+          "right": 1504.89,
+          "bottom": 1193.43,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "containerSelector": "#s2-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1356.21,
+          "top": 919.08,
+          "right": 1554.59,
+          "bottom": 949.77,
+          "width": 198.39,
+          "height": 30.69
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 1367.74,
+          "y": 1038.93,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-kite > div:nth-of-type(1) > img:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1379.28,
+          "top": 1151.09,
+          "right": 1516.43,
+          "bottom": 1305.59,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "containerSelector": "#s2-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1356.21,
+          "top": 919.08,
+          "right": 1554.59,
+          "bottom": 949.77,
+          "width": 198.39,
+          "height": 30.69
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 1379.28,
+          "y": 1151.09,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-kite > div:nth-of-type(1) > img:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1390.82,
+          "top": 1263.25,
+          "right": 1527.97,
+          "bottom": 1417.75,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "containerSelector": "#s2-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1356.21,
+          "top": 919.08,
+          "right": 1554.59,
+          "bottom": 949.77,
+          "width": 198.39,
+          "height": 30.69
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 1390.82,
+          "y": 1263.25,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-kite > div:nth-of-type(1) > img:nth-of-type(5)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1402.36,
+          "top": 1375.41,
+          "right": 1539.51,
+          "bottom": 1529.91,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "containerSelector": "#s2-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1356.21,
+          "top": 919.08,
+          "right": 1554.59,
+          "bottom": 949.77,
+          "width": 198.39,
+          "height": 30.69
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 1402.36,
+          "y": 1375.41,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 15.833,
+        "selector": "#s2-kite > div:nth-of-type(1) > img:nth-of-type(6)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1413.9,
+          "top": 1487.57,
+          "right": 1551.04,
+          "bottom": 1642.07,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "containerSelector": "#s2-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1356.21,
+          "top": 919.08,
+          "right": 1554.59,
+          "bottom": 949.77,
+          "width": 198.39,
+          "height": 30.69
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2.html",
+        "bbox": {
+          "x": 1413.9,
+          "y": 1487.57,
+          "width": 137.14,
+          "height": 154.5
+        },
+        "firstSeen": 15.833,
+        "lastSeen": 15.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 26.389,
+        "selector": "#s3-world",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -0.15,
+          "top": 45.98,
+          "right": 2112.05,
+          "bottom": 1234.09,
+          "width": 2112.19,
+          "height": 1188.11
+        },
+        "containerSelector": "#s3 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 192.05,
+          "bottom": 154.09
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3.html",
+        "bbox": {
+          "x": -0.15,
+          "y": 45.98,
+          "width": 2112.19,
+          "height": 1188.11
+        },
+        "firstSeen": 26.389,
+        "lastSeen": 26.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.389
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26.389,
+        "selector": "#s3-kite > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1493.25,
+          "top": 1038.91,
+          "right": 1578.48,
+          "bottom": 1136.17,
+          "width": 85.24,
+          "height": 97.26
+        },
+        "containerSelector": "#s3-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1496.84,
+          "top": 1027.11,
+          "right": 1625.91,
+          "bottom": 1054.14,
+          "width": 129.06,
+          "height": 27.02
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s3.html",
+        "bbox": {
+          "x": 1493.25,
+          "y": 1038.91,
+          "width": 85.24,
+          "height": 97.26
+        },
+        "firstSeen": 26.389,
+        "lastSeen": 26.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.389
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26.389,
+        "selector": "#s3-kite > div:nth-of-type(1) > img:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1516.31,
+          "top": 1184.42,
+          "right": 1601.55,
+          "bottom": 1281.68,
+          "width": 85.24,
+          "height": 97.26
+        },
+        "containerSelector": "#s3-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1496.84,
+          "top": 1027.11,
+          "right": 1625.91,
+          "bottom": 1054.14,
+          "width": 129.06,
+          "height": 27.02
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s3.html",
+        "bbox": {
+          "x": 1516.31,
+          "y": 1184.42,
+          "width": 85.24,
+          "height": 97.26
+        },
+        "firstSeen": 26.389,
+        "lastSeen": 26.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.389
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26.389,
+        "selector": "#s3-kite > div:nth-of-type(1) > img:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1531.97,
+          "top": 1245.38,
+          "right": 1640.51,
+          "bottom": 1361.22,
+          "width": 108.54,
+          "height": 115.84
+        },
+        "containerSelector": "#s3-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1496.84,
+          "top": 1027.11,
+          "right": 1625.91,
+          "bottom": 1054.14,
+          "width": 129.06,
+          "height": 27.02
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s3.html",
+        "bbox": {
+          "x": 1531.97,
+          "y": 1245.38,
+          "width": 108.54,
+          "height": 115.84
+        },
+        "firstSeen": 26.389,
+        "lastSeen": 26.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.389
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26.389,
+        "selector": "#s3-kite > div:nth-of-type(1) > img:nth-of-type(5)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1539.37,
+          "top": 1329.93,
+          "right": 1624.61,
+          "bottom": 1427.19,
+          "width": 85.24,
+          "height": 97.26
+        },
+        "containerSelector": "#s3-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1496.84,
+          "top": 1027.11,
+          "right": 1625.91,
+          "bottom": 1054.14,
+          "width": 129.06,
+          "height": 27.02
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s3.html",
+        "bbox": {
+          "x": 1539.37,
+          "y": 1329.93,
+          "width": 85.24,
+          "height": 97.26
+        },
+        "firstSeen": 26.389,
+        "lastSeen": 26.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.389
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26.389,
+        "selector": "#s3-kite > div:nth-of-type(1) > img:nth-of-type(6)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1555.03,
+          "top": 1390.89,
+          "right": 1663.57,
+          "bottom": 1506.73,
+          "width": 108.54,
+          "height": 115.84
+        },
+        "containerSelector": "#s3-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1496.84,
+          "top": 1027.11,
+          "right": 1625.91,
+          "bottom": 1054.14,
+          "width": 129.06,
+          "height": 27.02
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s3.html",
+        "bbox": {
+          "x": 1555.03,
+          "y": 1390.89,
+          "width": 108.54,
+          "height": 115.84
+        },
+        "firstSeen": 26.389,
+        "lastSeen": 26.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.389
+        ]
+      },
+      {
+        "code": "canvas_covered",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4 > div:nth-of-type(1)",
+        "message": "An opaque element covers the canvas above every other visible clip, so the frame shows only it.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "fixHint": "Move the full-frame element below the content (earlier in the DOM or a lower z-index / track), or mark a deliberate full-frame card with data-layout-allow-occlusion.",
+        "dataAttributes": {
+          "data-hf-inner-root": "true",
+          "data-hf-authored-id": "root",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 47.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          36.944,
+          47.5
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4-sky",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 2,
+          "top": -3,
+          "right": 1922,
+          "bottom": 1077,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#s4-stage",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 2,
+          "y": -3,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 36.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.944
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4-c5",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1027.43,
+          "top": 427,
+          "right": 2927.43,
+          "bottom": 1527,
+          "width": 1900,
+          "height": 1100
+        },
+        "containerSelector": "#s4-sky",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 2,
+          "top": -3,
+          "right": 1922,
+          "bottom": 1077,
+          "width": 1920,
+          "height": 1080
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s4-c5",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 1027.43,
+          "y": 427,
+          "width": 1900,
+          "height": 1100
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 36.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.944
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4-kite > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1191.84,
+          "top": 826.24,
+          "right": 1261.81,
+          "bottom": 903.76,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "containerSelector": "#s4-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1191.84,
+          "top": 819.99,
+          "right": 1286.26,
+          "bottom": 841.41,
+          "width": 94.43,
+          "height": 21.42
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 1191.84,
+          "y": 826.24,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 36.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.944
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4-kite > div:nth-of-type(1) > img:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1210.59,
+          "top": 932.6,
+          "right": 1280.56,
+          "bottom": 1010.12,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "containerSelector": "#s4-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1191.84,
+          "top": 819.99,
+          "right": 1286.26,
+          "bottom": 841.41,
+          "width": 94.43,
+          "height": 21.42
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 1210.59,
+          "y": 932.6,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 36.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.944
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4-kite > div:nth-of-type(1) > img:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1219.97,
+          "top": 985.78,
+          "right": 1289.94,
+          "bottom": 1063.3,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "containerSelector": "#s4-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1191.84,
+          "top": 819.99,
+          "right": 1286.26,
+          "bottom": 841.41,
+          "width": 94.43,
+          "height": 21.42
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 1219.97,
+          "y": 985.78,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 36.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.944
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4-kite > div:nth-of-type(1) > img:nth-of-type(5)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1229.35,
+          "top": 1038.96,
+          "right": 1299.31,
+          "bottom": 1116.48,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "containerSelector": "#s4-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1191.84,
+          "top": 819.99,
+          "right": 1286.26,
+          "bottom": 841.41,
+          "width": 94.43,
+          "height": 21.42
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 1229.35,
+          "y": 1038.96,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 36.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.944
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 36.944,
+        "selector": "#s4-kite > div:nth-of-type(1) > img:nth-of-type(6)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1238.72,
+          "top": 1092.14,
+          "right": 1308.69,
+          "bottom": 1169.66,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "containerSelector": "#s4-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1191.84,
+          "top": 819.99,
+          "right": 1286.26,
+          "bottom": 841.41,
+          "width": 94.43,
+          "height": 21.42
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 1238.72,
+          "y": 1092.14,
+          "width": 69.97,
+          "height": 77.52
+        },
+        "firstSeen": 36.944,
+        "lastSeen": 36.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.944
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 47.5,
+        "selector": "#s4-kite2 > div:nth-of-type(1) > img:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 534.64,
+          "top": 1071.97,
+          "right": 613.2,
+          "bottom": 1157.17,
+          "width": 78.57,
+          "height": 85.21
+        },
+        "containerSelector": "#s4-kite2 > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 600.07,
+          "top": 965.63,
+          "right": 692.44,
+          "bottom": 1010.57,
+          "width": 92.37,
+          "height": 44.94
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 534.64,
+          "y": 1071.97,
+          "width": 78.57,
+          "height": 85.21
+        },
+        "firstSeen": 47.5,
+        "lastSeen": 47.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.5
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 47.5,
+        "selector": "#s4-kite2 > div:nth-of-type(1) > img:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 495.07,
+          "top": 1113.92,
+          "right": 587.17,
+          "bottom": 1207.68,
+          "width": 92.09,
+          "height": 93.76
+        },
+        "containerSelector": "#s4-kite2 > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 600.07,
+          "top": 965.63,
+          "right": 692.44,
+          "bottom": 1010.57,
+          "width": 92.37,
+          "height": 44.94
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 495.07,
+          "y": 1113.92,
+          "width": 92.09,
+          "height": 93.76
+        },
+        "firstSeen": 47.5,
+        "lastSeen": 47.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.5
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 47.5,
+        "selector": "#s4-kite2 > div:nth-of-type(1) > img:nth-of-type(5)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 488.95,
+          "top": 1174.58,
+          "right": 567.52,
+          "bottom": 1259.78,
+          "width": 78.57,
+          "height": 85.21
+        },
+        "containerSelector": "#s4-kite2 > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 600.07,
+          "top": 965.63,
+          "right": 692.44,
+          "bottom": 1010.57,
+          "width": 92.37,
+          "height": 44.94
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 488.95,
+          "y": 1174.58,
+          "width": 78.57,
+          "height": 85.21
+        },
+        "firstSeen": 47.5,
+        "lastSeen": 47.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.5
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 47.5,
+        "selector": "#s4-kite2 > div:nth-of-type(1) > img:nth-of-type(6)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 449.42,
+          "top": 1216.55,
+          "right": 541.5,
+          "bottom": 1310.31,
+          "width": 92.07,
+          "height": 93.76
+        },
+        "containerSelector": "#s4-kite2 > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 600.07,
+          "top": 965.63,
+          "right": 692.44,
+          "bottom": 1010.57,
+          "width": 92.37,
+          "height": 44.94
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 449.42,
+          "y": 1216.55,
+          "width": 92.07,
+          "height": 93.76
+        },
+        "firstSeen": 47.5,
+        "lastSeen": 47.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.5
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 47.5,
+        "selector": "img.rainf.rf3",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1400,
+          "top": -1682.93,
+          "right": 2700,
+          "bottom": 267.07,
+          "width": 1300,
+          "height": 1950
+        },
+        "containerSelector": "#s4-rainfg",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s4.html",
+        "bbox": {
+          "x": 1400,
+          "y": -1682.93,
+          "width": 1300,
+          "height": 1950
+        },
+        "firstSeen": 47.5,
+        "lastSeen": 47.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.5
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 58.056,
+        "selector": "img.ftorn",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 700.01,
+          "top": 58.34,
+          "right": 1174.15,
+          "bottom": 651.64,
+          "width": 474.15,
+          "height": 593.3
+        },
+        "containerSelector": "#s5-flat",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 700.01,
+          "top": 58.34,
+          "right": 1169.99,
+          "bottom": 61.66,
+          "width": 469.99,
+          "height": 3.31
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-36",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 700.01,
+          "y": 58.34,
+          "width": 474.15,
+          "height": 593.3
+        },
+        "firstSeen": 58.056,
+        "lastSeen": 58.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          58.056
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 58.056,
+        "selector": "#s5-flat > img:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 847.31,
+          "top": 246.06,
+          "right": 927.87,
+          "bottom": 326.62,
+          "width": 80.56,
+          "height": 80.56
+        },
+        "containerSelector": "#s5-flat",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 700.01,
+          "top": 58.34,
+          "right": 1169.99,
+          "bottom": 61.66,
+          "width": 469.99,
+          "height": 3.31
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-38",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 847.31,
+          "y": 246.06,
+          "width": 80.56,
+          "height": 80.56
+        },
+        "firstSeen": 58.056,
+        "lastSeen": 58.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          58.056
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 58.056,
+        "selector": "#s5-flat > img:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 951.31,
+          "top": 245.33,
+          "right": 1031.87,
+          "bottom": 325.89,
+          "width": 80.56,
+          "height": 80.56
+        },
+        "containerSelector": "#s5-flat",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 700.01,
+          "top": 58.34,
+          "right": 1169.99,
+          "bottom": 61.66,
+          "width": 469.99,
+          "height": 3.31
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-39",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 951.31,
+          "y": 245.33,
+          "width": 80.56,
+          "height": 80.56
+        },
+        "firstSeen": 58.056,
+        "lastSeen": 58.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          58.056
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 58.056,
+        "selector": "img.fcl.fc1",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 849.16,
+          "top": 649.56,
+          "right": 1000.38,
+          "bottom": 824.29,
+          "width": 151.22,
+          "height": 174.72
+        },
+        "containerSelector": "#s5-flat",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 700.01,
+          "top": 58.34,
+          "right": 1169.99,
+          "bottom": 61.66,
+          "width": 469.99,
+          "height": 3.31
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-46",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 849.16,
+          "y": 649.56,
+          "width": 151.22,
+          "height": 174.72
+        },
+        "firstSeen": 58.056,
+        "lastSeen": 58.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          58.056
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 58.056,
+        "selector": "img.fcl.fc2",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 849.93,
+          "top": 759.56,
+          "right": 1001.15,
+          "bottom": 934.28,
+          "width": 151.22,
+          "height": 174.72
+        },
+        "containerSelector": "#s5-flat",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 700.01,
+          "top": 58.34,
+          "right": 1169.99,
+          "bottom": 61.66,
+          "width": 469.99,
+          "height": 3.31
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-47",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 849.93,
+          "y": 759.56,
+          "width": 151.22,
+          "height": 174.72
+        },
+        "firstSeen": 58.056,
+        "lastSeen": 58.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          58.056
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 58.056,
+        "selector": "img.fcl.fc3",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 850.71,
+          "top": 869.56,
+          "right": 1001.93,
+          "bottom": 1044.28,
+          "width": 151.22,
+          "height": 174.72
+        },
+        "containerSelector": "#s5-flat",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 700.01,
+          "top": 58.34,
+          "right": 1169.99,
+          "bottom": 61.66,
+          "width": 469.99,
+          "height": 3.31
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-48",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s5.html",
+        "bbox": {
+          "x": 850.71,
+          "y": 869.56,
+          "width": 151.22,
+          "height": 174.72
+        },
+        "firstSeen": 58.056,
+        "lastSeen": 58.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          58.056
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-bcam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -12.98,
+          "top": -4.61,
+          "right": 1921.23,
+          "bottom": 1083.39,
+          "width": 1934.21,
+          "height": 1087.99
+        },
+        "containerSelector": "#s6-b",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 12.98,
+          "top": 4.61,
+          "bottom": 3.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": -12.98,
+          "y": -4.61,
+          "width": 1934.21,
+          "height": 1087.99
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-garland",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40,
+          "top": -50,
+          "right": 1960,
+          "bottom": 390,
+          "width": 2000,
+          "height": 440
+        },
+        "containerSelector": "#s6-b",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40,
+          "top": 50
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s6-garland",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": -40,
+          "y": -50,
+          "width": 2000,
+          "height": 440
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-kite > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1375.72,
+          "top": 754.03,
+          "right": 1467.84,
+          "bottom": 854.63,
+          "width": 92.12,
+          "height": 100.6
+        },
+        "containerSelector": "#s6-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1393.17,
+          "top": 759.85,
+          "right": 1512,
+          "bottom": 770.22,
+          "width": 118.84,
+          "height": 10.36
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 1375.72,
+          "y": 754.03,
+          "width": 92.12,
+          "height": 100.6
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-kite > div:nth-of-type(1) > img:nth-of-type(2)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1395.19,
+          "top": 819.42,
+          "right": 1491.08,
+          "bottom": 922.93,
+          "width": 95.89,
+          "height": 103.51
+        },
+        "containerSelector": "#s6-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1393.17,
+          "top": 759.85,
+          "right": 1512,
+          "bottom": 770.22,
+          "width": 118.84,
+          "height": 10.36
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 1395.19,
+          "y": 819.42,
+          "width": 95.89,
+          "height": 103.51
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-kite > div:nth-of-type(1) > img:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1382.17,
+          "top": 889.77,
+          "right": 1472.55,
+          "bottom": 989.01,
+          "width": 90.38,
+          "height": 99.23
+        },
+        "containerSelector": "#s6-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1393.17,
+          "top": 759.85,
+          "right": 1512,
+          "bottom": 770.22,
+          "width": 118.84,
+          "height": 10.36
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 1382.17,
+          "y": 889.77,
+          "width": 90.38,
+          "height": 99.23
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-kite > div:nth-of-type(1) > img:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1399.74,
+          "top": 955.7,
+          "right": 1493.01,
+          "bottom": 1057.2,
+          "width": 93.26,
+          "height": 101.5
+        },
+        "containerSelector": "#s6-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1393.17,
+          "top": 759.85,
+          "right": 1512,
+          "bottom": 770.22,
+          "width": 118.84,
+          "height": 10.36
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 1399.74,
+          "y": 955.7,
+          "width": 93.26,
+          "height": 101.5
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-kite > div:nth-of-type(1) > img:nth-of-type(5)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1390.87,
+          "top": 1026.63,
+          "right": 1477.21,
+          "bottom": 1122.61,
+          "width": 86.34,
+          "height": 95.98
+        },
+        "containerSelector": "#s6-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1393.17,
+          "top": 759.85,
+          "right": 1512,
+          "bottom": 770.22,
+          "width": 118.84,
+          "height": 10.36
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 1390.87,
+          "y": 1026.63,
+          "width": 86.34,
+          "height": 95.98
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 79.167,
+        "selector": "#s6-kite > div:nth-of-type(1) > img:nth-of-type(6)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1404.36,
+          "top": 1092.96,
+          "right": 1492.94,
+          "bottom": 1190.75,
+          "width": 88.58,
+          "height": 97.79
+        },
+        "containerSelector": "#s6-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1393.17,
+          "top": 759.85,
+          "right": 1512,
+          "bottom": 770.22,
+          "width": 118.84,
+          "height": 10.36
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 1404.36,
+          "y": 1092.96,
+          "width": 88.58,
+          "height": 97.79
+        },
+        "firstSeen": 79.167,
+        "lastSeen": 79.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          79.167
+        ]
+      },
+      {
+        "code": "canvas_covered",
+        "severity": "info",
+        "time": 89.722,
+        "selector": "#s7 > div:nth-of-type(1)",
+        "message": "An opaque element covers the canvas above every other visible clip, so the frame shows only it.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "fixHint": "Move the full-frame element below the content (earlier in the DOM or a lower z-index / track), or mark a deliberate full-frame card with data-layout-allow-occlusion.",
+        "dataAttributes": {
+          "data-hf-inner-root": "true",
+          "data-hf-authored-id": "root",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 89.722,
+        "lastSeen": 89.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          89.722
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 89.722,
+        "selector": "#s7-kite > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 873,
+          "top": 1038.25,
+          "right": 944.12,
+          "bottom": 1114.34,
+          "width": 71.12,
+          "height": 76.09
+        },
+        "containerSelector": "#s7-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 891.01,
+          "top": 1044.25,
+          "right": 976.55,
+          "bottom": 1057.99,
+          "width": 85.54,
+          "height": 13.74
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 873,
+          "y": 1038.25,
+          "width": 71.12,
+          "height": 76.09
+        },
+        "firstSeen": 89.722,
+        "lastSeen": 89.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          89.722
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 89.722,
+        "selector": "#s7-kite > div:nth-of-type(1) > img:nth-of-type(3)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 862.47,
+          "top": 1134.94,
+          "right": 933.59,
+          "bottom": 1211.03,
+          "width": 71.12,
+          "height": 76.09
+        },
+        "containerSelector": "#s7-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 891.01,
+          "top": 1044.25,
+          "right": 976.55,
+          "bottom": 1057.99,
+          "width": 85.54,
+          "height": 13.74
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 862.47,
+          "y": 1134.94,
+          "width": 71.12,
+          "height": 76.09
+        },
+        "firstSeen": 89.722,
+        "lastSeen": 89.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          89.722
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 89.722,
+        "selector": "#s7-kite > div:nth-of-type(1) > img:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 874.47,
+          "top": 1188.58,
+          "right": 935.44,
+          "bottom": 1256.73,
+          "width": 60.98,
+          "height": 68.15
+        },
+        "containerSelector": "#s7-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 891.01,
+          "top": 1044.25,
+          "right": 976.55,
+          "bottom": 1057.99,
+          "width": 85.54,
+          "height": 13.74
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 874.47,
+          "y": 1188.58,
+          "width": 60.98,
+          "height": 68.15
+        },
+        "firstSeen": 89.722,
+        "lastSeen": 89.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          89.722
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 89.722,
+        "selector": "#s7-kite > div:nth-of-type(1) > img:nth-of-type(5)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 851.93,
+          "top": 1231.62,
+          "right": 923.05,
+          "bottom": 1307.72,
+          "width": 71.12,
+          "height": 76.09
+        },
+        "containerSelector": "#s7-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 891.01,
+          "top": 1044.25,
+          "right": 976.55,
+          "bottom": 1057.99,
+          "width": 85.54,
+          "height": 13.74
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 851.93,
+          "y": 1231.62,
+          "width": 71.12,
+          "height": 76.09
+        },
+        "firstSeen": 89.722,
+        "lastSeen": 89.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          89.722
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 89.722,
+        "selector": "#s7-kite > div:nth-of-type(1) > img:nth-of-type(6)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 863.94,
+          "top": 1285.27,
+          "right": 924.91,
+          "bottom": 1353.42,
+          "width": 60.98,
+          "height": 68.15
+        },
+        "containerSelector": "#s7-kite > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 891.01,
+          "top": 1044.25,
+          "right": 976.55,
+          "bottom": 1057.99,
+          "width": 85.54,
+          "height": 13.74
+        },
+        "dataAttributes": {
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 863.94,
+          "y": 1285.27,
+          "width": 60.98,
+          "height": 68.15
+        },
+        "firstSeen": 89.722,
+        "lastSeen": 89.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          89.722
+        ]
+      }
+    ],
+    "duration": 95,
+    "samples": [
+      5.278,
+      15.833,
+      26.389,
+      36.944,
+      47.5,
+      58.056,
+      68.611,
+      79.167,
+      89.722
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 49,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.278,
+      26.389,
+      47.5,
+      68.611,
+      89.722
+    ],
+    "checked": 1,
+    "passed": 1
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 1.9029999999999987,
+    "samples": 66
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

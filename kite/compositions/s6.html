@@ -1,0 +1,270 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d1026; }
+    .st { position: absolute; inset: 0; overflow: hidden; }
+    .panel { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; will-change: transform; }
+    .cam > img { position: absolute; left: 0; display: block; }
+
+    #s6-aglow { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 62% 26%, rgba(216,222,236,0.20), rgba(120,140,190,0) 62%); }
+    #s6-acam > img { filter: brightness(1.28) saturate(1.05) contrast(1.02); }
+    #s6-b { opacity: 0; }
+    #s6-moon { left: 1276px; top: 92px; width: 380px; filter: brightness(1.05); }
+    #s6-halo { position: absolute; left: 1080px; top: -120px; width: 820px; height: 820px;
+      background: radial-gradient(circle, rgba(214,222,236,0.26), rgba(180,196,226,0) 66%); }
+    #s6-vill { top: 440px; width: 1920px; }
+    #s6-roofimg { top: 706px; width: 1920px; }
+
+    .pmoon { position: absolute; display: block; opacity: 0; }
+    #s6-garland { position: absolute; left: -40px; top: -50px; width: 2000px;
+      filter: blur(2.4px) drop-shadow(4px 10px 10px rgba(6,8,20,0.42)); }
+
+    .kite { position: absolute; left: 0; top: 0; width: 470px; height: 590px; transform-origin: 235px 300px; }
+    .kite .kbody { position: absolute; left: 0; top: 0; width: 470px; display: block; }
+    .kite .keye { position: absolute; width: 80px; top: 186px; opacity: 0; }
+    .kite .e-l { left: 146px; }
+    .kite .e-r { left: 250px; }
+    .kite .e-open { opacity: 1; }
+    .tail { position: absolute; left: 137px; top: 566px; width: 190px; height: 10px; transform-origin: 95px 0; }
+    .tail .ts { position: absolute; left: 0; width: 118px; display: block; transform-origin: 59px 12px; }
+    .refl { position: absolute; width: 46px; top: 200px; opacity: 0; filter: blur(0.4px) brightness(1.35); }
+    .rl { left: 163px; }
+    .rr { left: 267px; }
+
+    .meera { position: absolute; left: 0; top: 0; width: 360px; height: 610px; transform-origin: 180px 598px; }
+    .meera img { position: absolute; display: block; }
+    .m-braid { width: 74px; top: 116px; }
+    .mb-l { left: 40px; }
+    .mb-r { left: 208px; }
+    .m-body { width: 320px; left: 20px; top: 222px; }
+    .m-head { width: 214px; left: 68px; top: 26px; }
+    .m-arm { width: 86px; top: 238px; }
+    .ma-l { left: 4px; transform-origin: 44px 12px; }
+    .ma-r { left: 236px; transform-origin: 44px 12px; }
+    .m-hand { width: 70px; top: 418px; }
+    .mh-l { left: -14px; }
+    .mh-r { left: 250px; }
+    .m-mouth { width: 56px; left: 148px; top: 202px; opacity: 0; }
+    .mm-smile { opacity: 1; }
+
+    #s6-thread { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s6-vig { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 54% 38%, rgba(0,0,0,0) 44%, rgba(6,8,24,0.58) 100%); }
+    #s6-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.1;
+      background-image: url(assets/tx/grain.png); background-size: 512px; mix-blend-mode: multiply; }
+  </style>
+
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div class="st">
+      <div id="s6-a" class="panel">
+        <div class="cam" id="s6-acam">
+          <img src="assets/bg/village_aerial.png" alt="" />
+          <div id="s6-puddles"></div>
+          <div id="s6-aglow"></div>
+        </div>
+      </div>
+
+      <div id="s6-b" class="panel">
+        <div class="cam" id="s6-bcam">
+          <img src="assets/bg/sky_night.png" alt="" />
+          <div id="s6-halo"></div>
+          <img id="s6-moon" src="assets/tx/moon.png" alt="" />
+          <img id="s6-vill" src="assets/bg/village_night_base.png" alt="" />
+          <img id="s6-roofimg" src="assets/bg/roof.png" alt="" />
+          <svg id="s6-thread" viewBox="0 0 1920 1080">
+            <line id="s6-thline" x1="690" y1="826" x2="1300" y2="742" stroke="#f4f1e6" stroke-width="2.2"
+                  stroke-linecap="round" opacity="0.8" />
+          </svg>
+          <div id="s6-meera"></div>
+          <div id="s6-kite"></div>
+        </div>
+        <img id="s6-garland" src="assets/tx/garland_short.png" alt="" />
+      </div>
+
+      <div id="s6-vig"></div>
+      <div id="s6-grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function kiteRig(id) {
+        var bows = ["yellow", "plain1", "blue", "plain2", "green", "tip"];
+        var tail = "";
+        for (var i = 0; i < 6; i++) {
+          tail += '<img class="ts ts' + i + '" src="assets/ch/tail_' + bows[i] + '.png" style="top:' + (i * 108) + 'px">';
+        }
+        var eyes = "";
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          ["l", "r"].forEach(function (s) {
+            eyes += '<img class="keye e-' + k + ' e-' + s + '" src="assets/ch/eye_' + k + '.png">';
+          });
+        });
+        return '<div class="kite" id="' + id + '">' +
+          '<img class="kbody" src="assets/ch/laal_patched.png">' + eyes +
+          '<img class="refl rl" src="assets/tx/moon_wink.png">' +
+          '<img class="refl rr" src="assets/tx/moon_wink.png">' +
+          '<div class="tail">' + tail + '</div></div>';
+      }
+
+      function meeraRig(id) {
+        return '<div class="meera" id="' + id + '">' +
+          '<img class="m-braid mb-l" src="assets/ch/meera_braid.png">' +
+          '<img class="m-braid mb-r" src="assets/ch/meera_braid_r.png">' +
+          '<img class="m-arm ma-l" src="assets/ch/meera_arm.png">' +
+          '<img class="m-arm ma-r" src="assets/ch/meera_arm_r.png">' +
+          '<img class="m-body" src="assets/ch/meera_body.png">' +
+          '<img class="m-head" src="assets/ch/meera_head.png">' +
+          '<img class="m-hand mh-l" src="assets/ch/hand_open.png">' +
+          '<img class="m-hand mh-r" src="assets/ch/hand_hold.png">' +
+          '<img class="m-mouth mm-smile" src="assets/ch/mouth_smile.png">' +
+          '<img class="m-mouth mm-open" src="assets/ch/mouth_open.png">' +
+          '<img class="m-mouth mm-frown" src="assets/ch/mouth_frown.png">' +
+          '</div>';
+      }
+
+      document.getElementById("s6-kite").outerHTML = kiteRig("s6-kite");
+      document.getElementById("s6-meera").outerHTML = meeraRig("s6-meera");
+
+      // puddles from the baked aerial plate
+      var pud = [[460, 960, 120, 43], [1019, 930, 105, 25], [316, 674, 109, 25], [131, 880, 160, 61],
+        [288, 618, 86, 30], [1331, 721, 151, 46], [378, 800, 77, 20], [1287, 945, 160, 40],
+        [621, 608, 85, 20], [1688, 927, 93, 21], [1362, 598, 140, 54], [328, 875, 153, 44],
+        [549, 596, 167, 51], [1511, 686, 172, 53], [1260, 627, 187, 67], [243, 836, 96, 23]];
+      var ph = "";
+      pud.forEach(function (p, i) {
+        ph += '<img class="pmoon pm' + i + '" src="assets/tx/puddle_moon.png" style="left:' +
+          Math.round(p[0] - p[2] * 0.45) + 'px;top:' + Math.round(p[1] - p[3] * 0.62) +
+          'px;width:' + Math.round(p[2] * 1.9) + 'px">';
+      });
+      document.getElementById("s6-puddles").innerHTML = ph;
+
+      var kit = document.getElementById("s6-kite");
+      var mee = document.getElementById("s6-meera");
+      var acam = document.getElementById("s6-acam");
+      var bcam = document.getElementById("s6-bcam");
+      var tl = gsap.timeline({ paused: true });
+      var i;
+
+      function eyes(kind, t) {
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          tl.to(kit.querySelectorAll(".e-" + k), { opacity: k === kind ? 1 : 0, duration: 0 }, t);
+        });
+      }
+
+      // ---------------- layout
+      gsap.set(bcam, { scale: 1.1, x: -96, y: -40 });
+      gsap.set(acam, { scale: 1, x: 0, y: 0 });
+      gsap.set(mee, { x: 430, y: 420, scale: 0.8 });
+      gsap.set(kit, { x: 1160, y: 330, scale: 0.62, rotation: -6 });
+      gsap.set(".refl", { opacity: 0 });
+
+      // ---------------- A. aerial: the village holds the moon
+      tl.fromTo(acam, { scale: 1, x: 0, y: 0 }, { scale: 1.09, x: -70, y: -40, duration: 3.7, ease: "sine.inOut" }, 0);
+      pud.forEach(function (p, k) {
+        var t = 0.5 + k * 0.16;
+        tl.to(".pm" + k, { opacity: 0.92, duration: 0.05, ease: "steps(2)" }, t);
+        tl.fromTo(".pm" + k, { scaleY: 0.4 }, { scaleY: 1, duration: 0.4, ease: "back.out(2.4)", transformOrigin: "50% 50%" }, t);
+        tl.to(".pm" + k, { opacity: 0.72, duration: 0.5, ease: "sine.inOut" }, t + 1.2 + (k % 4) * 0.12);
+        tl.to(".pm" + k, { opacity: 0.95, duration: 0.5, ease: "sine.inOut" }, t + 1.7 + (k % 4) * 0.12);
+      });
+      tl.to("#s6-a", { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 3.2);
+      tl.to(acam, { scale: 1.2, duration: 1.2, ease: "power2.in" }, 3.75);
+
+      // ---------------- B. the roof: Laal wobbles, then finds the air
+      tl.to("#s6-b", { opacity: 1, duration: 0.45 }, 3.25);
+      tl.to(bcam, { scale: 1, x: 0, y: 0, duration: 2.2, ease: "power2.out" }, 3.35);
+      eyes("open", 0);
+
+      // Meera braces, pays out the thread
+      tl.fromTo(mee, { x: 430 }, { x: 400, duration: 0.7, ease: "power2.out" }, 3.6);
+      tl.to(mee.querySelector(".ma-r"), { rotate: -22, duration: 0.6, ease: "sine.inOut" }, 3.65);
+      tl.to(mee.querySelector(".ma-l"), { rotate: 14, duration: 0.6, ease: "sine.inOut" }, 3.7);
+      tl.to(mee.querySelector(".mb-l"), { rotate: -7, duration: 0.9, ease: "sine.inOut" }, 3.75);
+      tl.to(mee.querySelector(".mb-r"), { rotate: 7, duration: 0.9, ease: "sine.inOut" }, 3.8);
+
+      // first flight: two wobbles then smooth
+      tl.to(kit, { x: 1120, y: 296, rotation: -14, duration: 0.4, ease: "steps(3)" }, 3.7);
+      tl.to(kit, { x: 1210, y: 362, rotation: 4, duration: 0.36, ease: "steps(3)" }, 4.1);
+      tl.to(kit, { x: 1150, y: 300, rotation: -8, duration: 0.5, ease: "sine.inOut" }, 4.46);
+      tl.to(kit, { x: 1240, y: 330, rotation: 2, duration: 0.9, ease: "sine.inOut" }, 4.96);
+      tl.to(kit, { x: 1180, y: 286, rotation: -4, duration: 1.0, ease: "sine.inOut" }, 5.86);
+      tl.to(kit, { x: 1250, y: 314, rotation: 1, duration: 1.0, ease: "sine.inOut" }, 6.86);
+      tl.to(kit, { x: 1216, y: 296, rotation: -2, duration: 1.0, ease: "sine.inOut" }, 7.86);
+
+      var th = document.getElementById("s6-thline");
+      tl.to(th, { attr: { x2: 1248, y2: 700 }, duration: 0.4, ease: "steps(3)" }, 3.7);
+      tl.to(th, { attr: { x2: 1332, y2: 760 }, duration: 0.36, ease: "steps(3)" }, 4.1);
+      tl.to(th, { attr: { x2: 1276, y2: 700 }, duration: 0.5 }, 4.46);
+      tl.to(th, { attr: { x2: 1362, y2: 726 }, duration: 0.9 }, 4.96);
+      tl.to(th, { attr: { x2: 1302, y2: 684 }, duration: 1.0 }, 5.86);
+      tl.to(th, { attr: { x2: 1372, y2: 710 }, duration: 1.0 }, 6.86);
+
+      // tail streams
+      var segs = kit.querySelectorAll(".ts");
+      for (i = 0; i < 6; i++) {
+        tl.fromTo(segs[i], { rotation: i % 2 ? 10 : -10 },
+          { rotation: i % 2 ? -16 : 16, duration: 1.1, ease: "sine.inOut", repeat: 5, yoyo: true }, 3.7 + i * 0.07);
+      }
+
+      // the mended panels catch the moon
+      eyes("wide", 8.5);
+      tl.to(kit, { filter: "brightness(1.08) drop-shadow(0 0 22px rgba(216,220,227,0.55))", duration: 0.8, ease: "sine.inOut" }, 8.4);
+      tl.to(kit, { filter: "none", duration: 1.0, ease: "sine.inOut" }, 9.6);
+
+      // ---------------- C. close on the kite's eyes
+      var kx = 1180 + 235, ky = 292 + 295;
+      tl.to(bcam, { scale: 2.35, x: 960 - kx * 2.35, y: 540 - ky * 2.35, duration: 1.5, ease: "power2.inOut" }, 9.0);
+      tl.to(kit, { x: 1184, y: 292, scale: 0.64, rotation: 0, duration: 1.5, ease: "power2.inOut" }, 9.0);
+      tl.to("#s6-moon", { opacity: 0.55, duration: 1.2 }, 9.2);
+      tl.to("#s6-halo", { opacity: 0.4, duration: 1.2 }, 9.2);
+
+      // two small moons, mirrored in the gloss of each eye
+      tl.to(".refl", { opacity: 0.92, duration: 0.18, ease: "steps(2)" }, 10.15);
+      tl.to(".refl", { scale: 1.12, duration: 1.1, ease: "sine.inOut", transformOrigin: "50% 50%" }, 10.35);
+      tl.to(".refl", { scale: 1, duration: 1.0, ease: "sine.inOut" }, 11.5);
+
+      // his eyes soften; a blink
+      eyes("half", 11.7);
+      eyes("shut", 12.1);
+      eyes("wide", 12.28);
+      tl.to(".refl", { opacity: 0, duration: 0.3 }, 12.1);
+
+      // ---------------- D. pull back for the loop
+      tl.to(bcam, { scale: 1.0, x: 0, y: 0, duration: 1.7, ease: "power2.inOut" }, 13.3);
+      tl.to(kit, { x: 1160, y: 330, scale: 0.62, duration: 1.32, ease: "power2.inOut" }, 13.3);
+      tl.to("#s6-moon", { opacity: 1, duration: 1.2 }, 13.4);
+      tl.to("#s6-halo", { opacity: 1, duration: 1.2 }, 13.4);
+
+      // the loop-the-loop: four quarter arcs
+      tl.to(kit, { x: 1420, y: 200, rotation: 60, duration: 0.36, ease: "sine.in" }, 14.62);
+      tl.to(kit, { x: 1428, y: 470, rotation: 180, duration: 0.36, ease: "sine.out" }, 14.98);
+      tl.to(kit, { x: 1170, y: 500, rotation: 290, duration: 0.36, ease: "sine.in" }, 15.34);
+      tl.to(kit, { x: 1130, y: 250, rotation: 360, duration: 0.4, ease: "sine.out" }, 15.7);
+      tl.to(kit, { rotation: 368, duration: 0.16, ease: "steps(2)" }, 16.1);
+      tl.to(kit, { rotation: 360, duration: 0.2, ease: "steps(2)" }, 16.26);
+      tl.to(kit, { x: 1190, y: 292, duration: 0.6, ease: "sine.inOut" }, 16.1);
+
+      // Meera laughs, arms open
+      tl.to(mee.querySelector(".mm-smile"), { opacity: 0, duration: 0 }, 15.55);
+      tl.to(mee.querySelector(".mm-open"), { opacity: 1, duration: 0 }, 15.55);
+      tl.to(mee.querySelector(".ma-l"), { rotate: 62, duration: 0.32, ease: "back.out(2.2)" }, 15.6);
+      tl.to(mee.querySelector(".ma-r"), { rotate: -62, duration: 0.32, ease: "back.out(2.2)" }, 15.6);
+      tl.to(mee, { y: 404, duration: 0.16, ease: "steps(2)" }, 15.9);
+      tl.to(mee, { y: 420, duration: 0.2, ease: "steps(2)" }, 16.06);
+      tl.to(mee, { y: 408, duration: 0.16, ease: "steps(2)" }, 16.3);
+      tl.to(mee, { y: 420, duration: 0.2, ease: "steps(2)" }, 16.46);
+
+      // tail wags in the last second
+      for (i = 0; i < 6; i++) {
+        tl.to(segs[i], { rotation: i % 2 ? -20 : 20, duration: 0.26, ease: "sine.inOut" }, 16.2 + i * 0.04);
+      }
+
+      // gentle vignette push for the hand-off
+      tl.to("#s6-garland", { x: 30, duration: 1.6, ease: "sine.inOut" }, 14.4);
+
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

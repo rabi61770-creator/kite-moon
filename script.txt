@@ -1,0 +1,337 @@
+The Kite Who Wanted the Moon
+ Dec 10, 2026 · ​Rabi Roy
+
+
+
+Overview
+A red paper kite on a village rooftop dreams of touching the moon. A monsoon storm tears
+it apart, the girl who made it stitches it back with scraps of her own life, and the kite
+learns the moon was close all along.
+
+
+ Item        Detail
+
+ Runtime     1:35 (95 seconds), 7 scenes
+
+ Format      16:9 at 1920×1080, 24 fps project; characters
+             animated on 2s (12 drawings per second)
+
+ Style       Layered paper cutout, 2.5D multiplane, every
+             element looks hand-cut and physically lit
+
+ Tone        Warm, gentle, a little sad in the middle, hopeful
+             ending
+
+ Setting     A small north Indian village, late monsoon season
+
+ Voice       One soft narrator (VO); the kite and girl never
+             speak, they act
+
+ Theme       You don't have to reach far to find what you love
+
+
+
+
+Paper cutout style bible
+Everything on screen should feel like it was cut from real paper and laid on glass sheets
+under a lamp. If it looks digital, add grain, a torn edge or a shadow.
+
+
+Materials
+    Nature (clouds, trees, hills, water): torn edges with visible white paper fibres along
+    the tear.
+    Man-made (houses, kite, clothes, lantern): clean scissor cuts, slightly imperfect,
+    never vector-perfect.
+
+
+
+                                                                                             1/8
+    Textures to use: kraft paper (skin, walls), crepe paper with visible stretch lines (hair,
+    fabric), tissue paper at 60–70% opacity (kite, rain, glow), old Hindi newspaper
+    (patches, rooftop sheets), silver foil (moon), glitter cardstock (stars), corrugated
+    cardboard (roof edges).
+    Add a subtle paper grain overlay on every layer at 8–12% opacity.
+
+
+Layers and camera
+Build every scene on 5 multiplane layers, spaced as if 2 cm apart:
+
+ 1. Sky — gradient cardstock, slowest parallax (0.1×).
+ 2. Far — hills, distant trees, moon (0.3×).
+ 3. Village — houses, temple, neem tree (0.6×).
+ 4. Action — rooftop, characters, kite (1×).
+ 5. Foreground — marigold strings, kite thread, leaves, slightly blurred (1.4×).
+
+Camera moves are smooth and slow (ease-in, ease-out, 2–4 second moves). No shaky cam
+except in the storm.
+
+
+Lighting and shadows
+    Key light from the top-left in day scenes, from the moon (top-right) at night.
+    Every layer casts a soft drop shadow on the layer behind: 6–10 px offset, 12 px blur,
+    35% opacity, colour tinted to the scene (warm brown by day, indigo at night).
+    Lantern and moon glow = a tissue-paper circle with soft edges, gently pulsing 3–5% in
+    scale.
+
+
+Motion rules
+    Characters move in steps (on 2s), like stop-motion. The camera and parallax move
+    smoothly.
+    Limbs rotate at visible pin joints (small brass split-pins drawn on the shoulder, elbow,
+    knee).
+    Swap shapes for mouths and eyes instead of morphing them: 3 mouth shapes, 4 eye
+    shapes.
+    Things enter by sliding in, flipping like a card, or popping up like a pop-up book.
+    Add a 1–2 frame paper wobble when anything lands.
+
+
+
+
+                                                                                                2/8
+Colour palette
+
+ Mood    Colours
+
+ Day     Turmeric yellow #E3A72F, terracotta #C65D3B, sky
+         blue #8EC5D6, kraft #C9A27A, newsprint
+         #EDE6D6
+
+ Night   Deep indigo #1E2350, midnight blue #2E3A78, foil
+         silver #D8DCE3, lantern orange #F29E4C
+
+ Storm   Slate grey #5B6470, ash #8A8F96, tissue white rain
+         #F4F6F8, lightning yellow #FFE27A
+
+ Kite    Kite red #D7263D, bamboo brown #8B5E34, thread
+         white #FAFAFA
+
+
+
+Sound
+   Music: soft bansuri (flute) and santoor theme; a tanpura drone under night scenes;
+   tabla speeds up for the storm; theme returns full in the ending.
+   Foley: every movement gets a paper sound — rustle, crinkle, flap, snip. Footsteps are
+   soft card taps.
+   Ambience: crickets at night, distant temple bell, rooftop wind, rain on tin sheets.
+
+
+Characters
+
+Laal — the kite (hero)
+   Look: diamond-shaped red tissue-paper kite, slightly see-through so light glows
+   through it. A thin bamboo-brown strip forms the cross spine.
+   Face: two round eyes punched with a hole-puncher (white paper, black pupil dot). No
+   mouth — emotion comes from eyes and tail.
+   Tail: white thread with 3 small paper bows (yellow, blue, green). The tail acts like a
+   dog's tail: wags when happy, droops when sad, curls when scared.
+   Rig: 4 corner pins so the body can bend like a sail; tail is a 6-segment chain.
+   Eye swaps: open, wide (wonder), half-closed (sad), squeezed shut (fear).
+   After repair: covered in patches — newspaper, a child's crayon drawing, a blue cloth
+   square, a strip of yellow kurta fabric, and brown tape crosses like bandages.
+
+
+                                                                                            3/8
+Meera — the girl (8 years old)
+    Look: kraft-paper skin, round face, big oval eyes, a tiny red bindi dot. Yellow cotton
+    kurta with stamped block-print dots in terracotta, green salwar, bare feet.
+    Hair: two braids made of twisted black crepe paper with red ribbon ends. Braids
+    bounce one frame behind her head turns.
+    Rig: pins at neck, shoulders, elbows, wrists, hips, knees. Hands have 3 swap shapes:
+    open, holding thread, pointing.
+    Mouth swaps: smile, open (laugh or gasp), small frown.
+    Props: a wooden thread spool (charkhi) painted with red and yellow stripes.
+
+
+Chand — the moon
+    Silver foil circle with crinkle texture, so it catches light unevenly.
+    A soft halo of layered vellum behind it.
+    It never moves on its own, but in the ending one tiny crater shape winks (a 2-frame
+    swap).
+
+
+The storm
+    Not a character with a face — a stack of crumpled-then-flattened grey cardstock
+    clouds that rolls in fast.
+    Rain = hundreds of thin tissue strips falling at an angle, looping.
+    Lightning = a jagged cut of yellow card that flashes for 2 frames and inverts the scene
+    colours for 1 frame.
+
+
+Script
+
+Scene 1 — Title (0:00–0:08)
+Shot: Wide, static, then slow push-in.
+
+    Black screen. SFX: a pair of scissors snipping.
+    A hand-cut sky-blue sheet slides down from the top like a curtain. Torn white clouds
+    pop up from below, one by one, each with a small paper wobble.
+    Title letters, cut from red tissue, drop in one at a time and land with a soft tap: THE
+    KITE WHO WANTED THE MOON.
+    A gust of wind (SFX: whoosh + paper flutter) blows the letters off screen to the right.
+
+
+
+                                                                                              4/8
+Music: a single bansuri note, held.
+
+
+Scene 2 — The rooftop (0:08–0:22)
+Shot: Camera pans down from the sky to a flat village rooftop, then medium shot on
+Meera.
+
+    Layers reveal in parallax: far hills (torn olive green), a small white temple with an
+    orange flag, a neem tree, rows of terracotta houses with blue doors.
+    Rooftop: corrugated edge, a string of drying clothes, a clay water pot, marigold
+    garlands flapping in the foreground.
+    Meera runs in from the left (on 2s, braids bouncing), spool in hand. She throws Laal up.
+    Laal catches the wind, its eyes open wide, tail wags.
+    Close-up: Laal glides in loops. Across the daytime sky, a pale faded moon is visible.
+    Laal's eyes lock on it. Its tail goes still.
+
+VO: "Every evening, Meera flew her little red kite. And every evening, the kite looked past
+her… at the moon."
+
+SFX: kids laughing far away, bicycle bell, wind, kite flapping.
+
+
+Scene 3 — The wish (0:22–0:34)
+Shot: Night. Low angle from behind Laal, looking up at the moon.
+
+    Sky layer cross-fades from orange to deep indigo. Glitter-card stars pop in one by one
+    with tiny twinkle swaps.
+    Meera has gone inside. Laal is tied to the water-pot handle. A window below glows
+    with lantern orange.
+    Laal tugs on its thread toward the moon — once, twice, three times. Each tug, the
+    thread pulls tight with a creak.
+    Insert shot: a cutout dream bubble rises from Laal. Inside, a tiny Laal touches the foil
+    moon and the whole bubble glows silver. The bubble pops (SFX: soft paper pop).
+
+VO: "It wanted to fly so high… it could touch it."
+
+Music: tanpura drone, crickets, a distant temple bell.
+
+
+Scene 4 — The storm (0:34–0:52)
+Shot: Handheld-style shake; fast cuts between wide and close.
+
+
+
+
+                                                                                               5/8
+    Morning. Grey cardstock clouds roll in fast from the right, overlapping each other,
+    swallowing the blue sky. The marigold garlands whip sideways.
+    A huge gust snaps Laal's thread (SFX: twang). Laal shoots up into the sky, eyes wide
+    with joy — free.
+    Laal climbs higher, toward a sliver of moon behind the clouds. Lightning flashes (2
+    frames, colour invert 1 frame).
+    Tissue rain starts slashing across the screen. Rain hits Laal; dark wet spots spread on
+    the tissue. A corner rips (SFX: paper tear). Then another.
+    Laal spins and falls, tail tangling, eyes squeezed shut. Slow-motion for 1 second (the
+    only time the frame rate drops to 6 fps).
+    Laal lands in a muddy puddle in the lane below. Splash made of blue torn-paper drops.
+    Silence except the rain.
+
+Music: tabla builds fast, cuts out on the splash.
+
+
+Scene 5 — The repair (0:52–1:10)
+Shot: Medium on Meera, then a top-down tabletop montage.
+
+    Rain eases. Meera runs out barefoot, braids wet. She spots Laal in the puddle. Her
+    mouth swaps to a small frown. She picks it up gently with both hands.
+    Inside the house: a lantern on a wooden floor, warm orange glow pulsing. Everything
+    inside is warm-toned.
+    Top-down montage (each beat 2 seconds, card-flip transitions):
+     1. Meera dries Laal with the end of her dupatta.
+     2. She cuts a patch from an old Hindi newspaper.
+     3. She tears a corner off her own crayon drawing (a house, a sun, two stick figures)
+        and glues it on.
+     4. She snips a small square from the hem of her yellow kurta. Glues it on.
+     5. She sticks brown tape crosses over the tears like bandages.
+     6. She ties a new thread and adds a fourth bow to the tail — a pink one.
+    Laal opens its eyes slowly (half-closed → open). It sees itself in a small mirror: patchy,
+    uneven. Its tail droops.
+    Meera smiles and taps its nose with one finger (SFX: soft tap).
+
+VO: "She fixed it with pieces of everything she loved."
+
+Music: the santoor plays the main theme slowly.
+
+
+
+                                                                                                 6/8
+Scene 6 — The moon in the puddles (1:10–1:27)
+Shot: Night. Wide aerial pull-back over the whole village.
+
+    The storm is gone. The sky is clean indigo, the foil moon is big and bright.
+    Meera flies Laal again from the rooftop. The patched kite is wobbly at first, then
+    steady. The patches glow different colours when the moonlight shines through them.
+    Laal looks up at the moon, then down. Below, every rain puddle in the lanes holds a
+    little reflection of the moon — dozens of tiny foil moons scattered across the village.
+    Close-up: Laal's eyes go wide (wonder swap). The camera tilts down to Meera. In her
+    big oval eyes, two tiny moons shine back.
+    Laal's tail wags hard. It does a happy loop-the-loop.
+
+VO: "The moon was never far away. It was everywhere it looked… especially right below."
+
+Music: the full theme returns — flute, santoor and tabla together.
+
+
+Scene 7 — Ending (1:27–1:35)
+Shot: Wide, static, slow pull-back into a paper frame.
+
+    Meera sits on the rooftop edge, Laal resting in her lap, both looking at the sky.
+    The moon winks (2-frame crater swap). Meera laughs (mouth swap to open).
+    The camera pulls back; the whole scene turns out to be inside a cardboard box
+    diorama. A paper flap closes over it like a book cover.
+    End card, cut-paper letters: "What you love is closer than you think."
+
+SFX: one last flutter of paper, then silence.
+
+
+Production notes
+The whole film needs 4 backgrounds, 2 rigged characters and about 25 props; record the
+VO first and time the animation to it.
+
+
+Full narration (for recording)
+About 40 words, read slowly and warmly, with pauses at the ellipses:
+
+
+
+
+                                                                                              7/8
+  Every evening, Meera flew her little red kite. And every evening, the kite looked past
+  her… at the moon. It wanted to fly so high… it could touch it. She fixed it with pieces
+  of everything she loved. The moon was never far away. It was everywhere it looked…
+  especially right below.
+
+
+Asset checklist
+   Background: village rooftop, day (5 layers)
+   Background: village rooftop, night (recolour of day + stars)
+   Background: storm sky and muddy lane
+   Background: inside the house, lantern-lit wooden floor (top-down)
+   Laal rig — clean version + patched version, 4 eye swaps, 6-segment tail
+   Meera rig — 3 mouth swaps, 3 hand swaps, crepe-paper braids
+   Moon with vellum halo + wink swap
+   Storm clouds (5 pieces), tissue rain loop, lightning cut
+   Props: spool, water pot, lantern, mirror, scissors, glue, newspaper, crayon drawing,
+   tape strips, marigold garlands, clothesline
+   Title letters and end-card letters
+   20–30 small foil puddle-moons for Scene 6
+   Cardboard box diorama frame for the ending
+
+
+Tips
+   Scan or photograph real paper (kraft, tissue, newspaper) and use it as texture fills — it
+   sells the look far better than flat colours.
+   To stretch the film to 2 minutes, lengthen the repair montage and add a short scene of
+   Meera running through the village lanes searching for the kite.
+   For a Hindi version, the narration translates easily; keep the same timings.
+
+
+
+
+                                                                                            8/8
+

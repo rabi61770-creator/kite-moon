@@ -1,0 +1,387 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0b12; }
+    .st { position: absolute; inset: 0; overflow: hidden; perspective: 1600px; }
+
+    /* ---------------- exterior: the lane in the rain */
+    #s5-ext { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    #s5-ext > img.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s5-extdark { position: absolute; inset: 0; background: #161c27; opacity: 0.46; }
+    .rainr { position: absolute; top: -1500px; width: 900px; opacity: 0.3; }
+    #s5-glow { position: absolute; left: -80px; top: -120px; width: 1200px; height: 1200px;
+      background: radial-gradient(circle, rgba(242,158,76,0.20), rgba(242,158,76,0) 64%); opacity: 0; }
+
+    .meera { position: absolute; left: 0; top: 0; width: 360px; height: 610px; transform-origin: 180px 598px; }
+    .meera img { position: absolute; display: block; }
+    .m-braid { width: 74px; top: 116px; }
+    .mb-l { left: 40px; }
+    .mb-r { left: 208px; }
+    .m-body { width: 320px; left: 20px; top: 222px; }
+    .m-head { width: 214px; left: 68px; top: 26px; }
+    .m-arm { width: 86px; top: 238px; }
+    .ma-l { left: 4px; transform-origin: 44px 12px; }
+    .ma-r { left: 236px; transform-origin: 44px 12px; }
+    .m-hand { width: 70px; top: 418px; }
+    .mh-l { left: -14px; }
+    .mh-r { left: 250px; }
+    .m-mouth { width: 56px; left: 148px; top: 202px; opacity: 0; }
+    .mm-smile { opacity: 1; }
+
+    .kite { position: absolute; left: 0; top: 0; width: 470px; height: 590px; transform-origin: 235px 300px; }
+    .kite .kbody, .kite .ktorn { position: absolute; left: 0; top: 0; width: 470px; display: block; }
+    .kite .ktorn { opacity: 1; }
+    .kite .kbody { opacity: 0; }
+    .kite .keye { position: absolute; width: 80px; top: 186px; opacity: 0; }
+    .kite .e-l { left: 146px; }
+    .kite .e-r { left: 250px; }
+    .kite .e-shut { opacity: 1; }
+    .tail { position: absolute; left: 137px; top: 566px; width: 190px; height: 10px; transform-origin: 95px 0; }
+    .tail .ts { position: absolute; left: 0; width: 118px; display: block; transform-origin: 59px 12px; }
+
+    /* ---------------- interior: top-down on the wooden floor */
+    #s5-int { position: absolute; inset: 0; opacity: 0; }
+    #s5-int > img.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s5-lampglow { position: absolute; left: 640px; top: -140px; width: 1500px; height: 1500px;
+      background: radial-gradient(circle, rgba(242,158,76,0.42), rgba(242,158,76,0.10) 40%, rgba(242,158,76,0) 68%); }
+    #s5-lantern { position: absolute; left: 830px; top: -40px; width: 300px; filter: drop-shadow(0 0 40px rgba(242,158,76,0.6)); }
+
+    #s5-flat { position: absolute; left: 700px; top: 60px; width: 470px; transform-origin: 50% 50%; }
+    #s5-flat .fbody, #s5-flat .ftorn { position: absolute; left: 0; top: 0; width: 470px; display: block; }
+    #s5-flat .ftorn { opacity: 1; }
+    #s5-flat .fbody { opacity: 0; }
+    #s5-flat .feye { position: absolute; width: 80px; top: 186px; opacity: 0; }
+    #s5-flat .f-l { left: 146px; }
+    #s5-flat .f-r { left: 250px; }
+    #s5-flat .f-shut { opacity: 1; }
+    #s5-flat .fcl { position: absolute; width: 150px; left: 145px; transform-origin: 75px 12px; opacity: 0.96; }
+    #s5-flat .fc1 { top: 590px; }
+    #s5-flat .fc2 { top: 700px; }
+    #s5-flat .fc3 { top: 810px; }
+
+    #s5-patches { position: absolute; inset: 0; }
+    .pat { position: absolute; opacity: 0; display: block; }
+    #s5-p1 { left: 800px; top: 228px; width: 168px; }
+    #s5-p2 { left: 959px; top: 174px; width: 168px; }
+    #s5-p3 { left: 819px; top: 404px; width: 158px; }
+    #s5-p4 { left: 963px; top: 375px; width: 148px; }
+    #s5-t1 { left: 818px; top: 261px; width: 121px; }
+    #s5-t2 { left: 963px; top: 218px; width: 101px; }
+    #s5-t3 { left: 955px; top: 422px; width: 111px; }
+    #s5-p5 { left: 880px; top: 830px; width: 120px; opacity: 0; }
+
+    .beat { position: absolute; inset: 0; transform-origin: 50% 46%; }
+    .beat img { display: block; position: absolute; }
+    #s5-dry { left: 590px; top: 20px; width: 900px; opacity: 0; }
+    #s5-paper { left: 200px; top: 120px; width: 620px; }
+    #s5-snip { left: 420px; top: 230px; width: 330px; }
+    #s5-draw { left: 1240px; top: 330px; width: 470px; }
+    #s5-kurta { left: 1200px; top: 90px; width: 520px; }
+    #s5-glue { left: 1430px; top: 560px; width: 190px; }
+    #s5-threadw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+    #s5-hands { position: absolute; inset: 0; }
+    .hand { position: absolute; width: 230px; }
+    #s5-hl { left: 420px; top: 400px; }
+    #s5-hr { left: 1250px; top: 380px; }
+
+    #s5-mirror { position: absolute; left: 1290px; top: 320px; width: 350px; opacity: 0; }
+    #s5-tap { position: absolute; left: 820px; top: 380px; width: 250px; opacity: 0; }
+
+    #s5-vig { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 34%, rgba(28,14,6,0.60) 100%); }
+    #s5-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.11;
+      background-image: url(assets/tx/grain.png); background-size: 512px; mix-blend-mode: multiply; }
+  </style>
+
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div class="st" id="s5-stage">
+
+      <div id="s5-ext">
+        <img class="bg" src="assets/bg/lane.png" alt="" />
+        <div id="s5-glow"></div>
+        <div id="s5-rain"></div>
+        <div id="s5-kiteext"></div>
+        <div id="s5-meera"></div>
+        <div id="s5-extdark"></div>
+      </div>
+
+      <div id="s5-int">
+        <img class="bg" src="assets/bg/floor.png" alt="" />
+        <div id="s5-lampglow"></div>
+        <img id="s5-lantern" src="assets/tx/lantern.png" alt="" />
+
+        <div id="s5-flat">
+          <img class="ftorn" src="assets/ch/laal_torn.png" alt="" />
+          <img class="fbody" src="assets/ch/laal_patched.png" alt="" />
+          <img class="feye f-l f-shut" src="assets/ch/eye_shut.png" alt="" />
+          <img class="feye f-r f-shut" src="assets/ch/eye_shut.png" alt="" />
+          <img class="feye f-l f-open" src="assets/ch/eye_open.png" alt="" />
+          <img class="feye f-r f-open" src="assets/ch/eye_open.png" alt="" />
+          <img class="feye f-l f-wide" src="assets/ch/eye_wide.png" alt="" />
+          <img class="feye f-r f-wide" src="assets/ch/eye_wide.png" alt="" />
+          <img class="feye f-l f-half" src="assets/ch/eye_half.png" alt="" />
+          <img class="feye f-r f-half" src="assets/ch/eye_half.png" alt="" />
+          <img class="fcl fc1" src="assets/ch/tail_blue.png" alt="" />
+          <img class="fcl fc2" src="assets/ch/tail_plain2.png" alt="" />
+          <img class="fcl fc3" src="assets/ch/tail_green.png" alt="" />
+        </div>
+
+        <div id="s5-patches">
+          <img id="s5-p1" class="pat" src="assets/tx/patch_news.png" alt="" style="transform:rotate(-13deg)" />
+          <img id="s5-p2" class="pat" src="assets/tx/patch_drawing.png" alt="" style="transform:rotate(9deg)" />
+          <img id="s5-p3" class="pat" src="assets/tx/patch_blue.png" alt="" style="transform:rotate(5deg)" />
+          <img id="s5-p4" class="pat" src="assets/tx/patch_kurta.png" alt="" style="transform:rotate(-7deg)" />
+          <img id="s5-t1" class="pat" src="assets/tx/tape_cross.png" alt="" style="transform:rotate(24deg)" />
+          <img id="s5-t2" class="pat" src="assets/tx/tape_cross.png" alt="" style="transform:rotate(-18deg)" />
+          <img id="s5-t3" class="pat" src="assets/tx/tape_cross.png" alt="" style="transform:rotate(40deg)" />
+          <img id="s5-p5" class="pat" src="assets/ch/tail_pink.png" alt="" style="transform:rotate(-8deg)" />
+        </div>
+
+        <img id="s5-dry" class="beat" src="assets/ch/meera_dupatta.png" alt="" style="left:560px;top:170px;width:900px" />
+
+        <div id="s5-beat2" class="beat">
+          <img id="s5-paper" src="assets/tx/newsprint.png" alt="" />
+          <img id="s5-snip" src="assets/props/scissors.png" alt="" />
+        </div>
+        <div id="s5-beat3" class="beat">
+          <img id="s5-draw" src="assets/tx/crayon.png" alt="" />
+          <img id="s5-glue" src="assets/props/glue.png" alt="" />
+        </div>
+        <div id="s5-beat4" class="beat">
+          <img id="s5-kurta" src="assets/tx/patch_kurta.png" alt="" />
+          <img id="s5-snip2" src="assets/props/scissors.png" alt="" style="left:1180px;top:420px;width:380px" />
+        </div>
+
+        <div id="s5-hands">
+          <img id="s5-hl" class="hand" src="assets/ch/hand_open.png" alt="" />
+          <img id="s5-hr" class="hand" src="assets/ch/hand_open.png" alt="" />
+        </div>
+
+        <img id="s5-mirror" src="assets/props/mirror.png" alt="" />
+        <img id="s5-tap" src="assets/ch/hand_point.png" alt="" />
+
+        <svg id="s5-threadw" viewBox="0 0 1920 1080">
+          <line id="s5-threadline" x1="930" y1="620" x2="900" y2="900" stroke="#faf8f2" stroke-width="3"
+                stroke-linecap="round" opacity="0" />
+        </svg>
+      </div>
+
+      <div id="s5-vig"></div>
+      <div id="s5-grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function kiteRig(id) {
+        var bows = ["yellow", "plain1", "blue", "plain2", "green", "tip"];
+        var tail = "";
+        for (var i = 0; i < 6; i++) {
+          tail += '<img class="ts ts' + i + '" src="assets/ch/tail_' + bows[i] + '.png" style="top:' + (i * 108) + 'px">';
+        }
+        var eyes = "";
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          ["l", "r"].forEach(function (s) {
+            eyes += '<img class="keye e-' + k + ' e-' + s + '" src="assets/ch/eye_' + k + '.png">';
+          });
+        });
+        return '<div class="kite" id="' + id + '">' +
+          '<img class="kbody" src="assets/ch/laal_body.png">' +
+          '<img class="ktorn" src="assets/ch/laal_torn.png">' + eyes +
+          '<div class="tail">' + tail + '</div></div>';
+      }
+
+      function meeraRig(id, lh, rh) {
+        return '<div class="meera" id="' + id + '">' +
+          '<img class="m-braid mb-l" src="assets/ch/meera_braid.png">' +
+          '<img class="m-braid mb-r" src="assets/ch/meera_braid_r.png">' +
+          '<img class="m-arm ma-l" src="assets/ch/meera_arm.png">' +
+          '<img class="m-arm ma-r" src="assets/ch/meera_arm_r.png">' +
+          '<img class="m-body" src="assets/ch/meera_body.png">' +
+          '<img class="m-head" src="assets/ch/meera_head.png">' +
+          '<img class="m-hand mh-l" src="assets/ch/hand_' + (lh || "open") + '.png">' +
+          '<img class="m-hand mh-r" src="assets/ch/hand_' + (rh || "open") + '.png">' +
+          '<img class="m-mouth mm-smile" src="assets/ch/mouth_smile.png">' +
+          '<img class="m-mouth mm-open" src="assets/ch/mouth_open.png">' +
+          '<img class="m-mouth mm-frown" src="assets/ch/mouth_frown.png">' +
+          '</div>';
+      }
+
+      document.getElementById("s5-meera").outerHTML = meeraRig("s5-meera", "open", "open");
+      document.getElementById("s5-kiteext").outerHTML = kiteRig("s5-kiteext");
+
+      var rain = "", i;
+      for (i = 0; i < 7; i++) {
+        rain += '<img class="rainr rr' + i + '" src="assets/ch/rain.png" style="left:' + (i * 280 - 160) + 'px">';
+      }
+      document.getElementById("s5-rain").innerHTML = rain;
+
+      var mee = document.getElementById("s5-meera");
+      var kext = document.getElementById("s5-kiteext");
+      var tl = gsap.timeline({ paused: true });
+
+      function eyes(el, kind, t) {
+        ["open", "wide", "half", "shut"].forEach(function (k) {
+          tl.to(el.querySelectorAll(".e-" + k), { opacity: k === kind ? 1 : 0, duration: 0 }, t);
+        });
+      }
+
+      gsap.set(mee, { x: -420, y: 470, scale: 0.72 });
+      gsap.set(kext, { x: 470, y: 560, scale: 0.52, rotation: 26 });
+      gsap.set(".rainr", { y: -1500 });
+
+      // ---------------- exterior: rain eases, Meera runs out
+      tl.to("#s5-extdark", { opacity: 0.22, duration: 1.6, ease: "sine.inOut" }, 0.06);
+      tl.fromTo("#s5-glow", { opacity: 0.45 }, { opacity: 1, duration: 2.0, ease: "sine.inOut" }, 0.2);
+      for (i = 0; i < 7; i++) {
+        tl.fromTo(".rr" + i, { y: -1500 }, { y: 1320, duration: 0.62 + (i % 3) * 0.08, ease: "none", repeat: 3 }, 0.1 + i * 0.14);
+      }
+      tl.to(".rainr", { opacity: 0.12, duration: 2.4 }, 2.4);
+
+      tl.fromTo(mee, { x: -420 }, { x: 300, duration: 1.05, ease: "steps(8)" }, 0.35);
+      for (i = 0; i < 8; i++) {
+        tl.to(mee, { y: 470 + (i % 2 ? 5 : -4), duration: 0.12, ease: "steps(1)" }, 0.35 + i * 0.13);
+      }
+      tl.to(mee, { y: 470, duration: 0.12 }, 1.42);
+      tl.to(mee.querySelector(".mb-l"), { rotate: -10, duration: 0.8, ease: "sine.inOut" }, 0.35);
+      tl.to(mee.querySelector(".mb-r"), { rotate: 10, duration: 0.8, ease: "sine.inOut" }, 0.4);
+
+      // she stops, sees it, sinks down
+      tl.to(mee, { x: 330, duration: 0.4, ease: "power2.out" }, 1.6);
+      tl.to(mee, { scale: 0.62, y: 560, duration: 0.7, ease: "power2.out" }, 2.0);
+      tl.to(mee.querySelector(".m-arm.ma-r"), { rotate: -46, duration: 0.5, ease: "power2.out" }, 2.15);
+      tl.to(mee.querySelector(".mb-l"), { rotate: 6, duration: 0.5 }, 2.1);
+      tl.to(mee.querySelector(".mb-r"), { rotate: -6, duration: 0.5 }, 2.15);
+      // mouth: small frown
+      tl.to(mee.querySelector(".mm-smile"), { opacity: 0, duration: 0 }, 2.05);
+      tl.to(mee.querySelector(".mm-frown"), { opacity: 1, duration: 0 }, 2.05);
+      tl.to(mee.querySelector(".m-head"), { rotate: -7, duration: 0.5, ease: "power2.out", transformOrigin: "50% 90%" }, 2.1);
+
+      // lifts Laal with both hands
+      tl.to(kext, { scale: 0.56, x: 500, y: 540, duration: 0.6, ease: "power2.out" }, 2.7);
+      tl.to(kext, { opacity: 0, duration: 0.25 }, 3.25);
+      eyes(kext, "half", 0);
+      eyes(kext, "shut", 2.9);
+      tl.to(mee.querySelector(".m-arm.ma-l"), { rotate: 44, duration: 0.5, ease: "power2.out" }, 2.7);
+      tl.to(mee.querySelector(".m-arm.ma-r"), { rotate: -44, duration: 0.5, ease: "power2.out" }, 2.7);
+      tl.to(mee, { y: 520, duration: 0.5, ease: "power2.out" }, 2.75);
+
+      // card turn into the house
+      tl.to("#s5-ext", { rotateY: -78, opacity: 0, duration: 0.45, ease: "power2.in" }, 3.9);
+      tl.to("#s5-int", { opacity: 1, duration: 0.15 }, 4.15);
+      tl.fromTo("#s5-int", { rotateY: 24, scale: 1.06 }, { rotateY: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 4.2);
+
+      // ---------------- interior: lantern pulses
+      tl.fromTo("#s5-lampglow", { opacity: 0.7 }, { opacity: 1, duration: 2.0, ease: "sine.inOut" }, 4.3);
+      tl.to("#s5-lampglow", { opacity: 0.78, duration: 2.2, ease: "sine.inOut" }, 6.3);
+      tl.to("#s5-lampglow", { opacity: 1, duration: 2.2, ease: "sine.inOut" }, 8.5);
+      tl.to("#s5-lampglow", { opacity: 0.8, duration: 2.4, ease: "sine.inOut" }, 10.7);
+      tl.to("#s5-lampglow", { opacity: 1, duration: 2.2, ease: "sine.inOut" }, 13.1);
+      tl.fromTo("#s5-lantern", { scale: 1 }, { scale: 1.03, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 7 }, 4.4);
+
+      // the torn kite lies on the floor
+      tl.fromTo("#s5-flat", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, 4.25);
+      tl.to("#s5-flat", { rotation: -1.5, duration: 3.0, ease: "sine.inOut" }, 5.0);
+
+      var feyes = function (sel, t) {
+        tl.to("#s5-flat .f-open", { opacity: sel === "open" ? 1 : 0, duration: 0 }, t);
+        tl.to("#s5-flat .f-half", { opacity: sel === "half" ? 1 : 0, duration: 0 }, t);
+        tl.to("#s5-flat .f-wide", { opacity: sel === "wide" ? 1 : 0, duration: 0 }, t);
+        tl.to("#s5-flat .f-shut", { opacity: sel === "shut" ? 1 : 0, duration: 0 }, t);
+      };
+      feyes("shut", 4.25);
+
+      // ------------- beat 1 (4.55-6.3): dry it with the dupatta
+      tl.fromTo("#s5-dry", { opacity: 0, y: 70, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power2.out" }, 4.55);
+      tl.to("#s5-hl", { x: 60, duration: 0.3, ease: "steps(2)" }, 4.8);
+      tl.to("#s5-hr", { x: -60, duration: 0.3, ease: "steps(2)" }, 4.8);
+      tl.to("#s5-dry", { x: 14, rotation: 1.2, duration: 0.28, ease: "steps(2)" }, 5.1);
+      tl.to("#s5-dry", { x: -14, rotation: -1.2, duration: 0.28, ease: "steps(2)" }, 5.38);
+      tl.to("#s5-dry", { x: 10, rotation: 0.8, duration: 0.28, ease: "steps(2)" }, 5.66);
+      tl.to("#s5-dry", { x: 0, rotation: 0, duration: 0.3 }, 5.94);
+      tl.to("#s5-dry", { opacity: 0, y: -40, duration: 0.25 }, 6.12);
+
+      // ------------- beat 2 (6.3-8.05): cut a newspaper patch
+      tl.fromTo("#s5-beat2", { opacity: 0, rotateY: -22, scale: 0.94 }, { opacity: 1, rotateY: 0, scale: 1, duration: 0.34, ease: "power2.out" }, 6.3);
+      tl.fromTo("#s5-paper", { y: 40 }, { y: 0, duration: 0.4, ease: "power2.out" }, 6.3);
+      tl.fromTo("#s5-snip", { x: 220, y: -90, rotate: 18 }, { x: 0, y: 0, rotate: 0, duration: 0.45, ease: "power2.out" }, 6.55);
+      tl.to("#s5-snip", { x: 40, duration: 0.12, ease: "steps(2)" }, 7.0);
+      tl.to("#s5-snip", { x: -10, duration: 0.12, ease: "steps(2)" }, 7.14);
+      tl.to("#s5-snip", { x: 34, duration: 0.12, ease: "steps(2)" }, 7.3);
+      tl.to("#s5-paper", { rotate: -1.6, duration: 0.3 }, 7.5);
+      tl.to("#s5-p1", { opacity: 1, scale: 1.06, duration: 0.22, ease: "back.out(2)" }, 7.42);
+      tl.to("#s5-p1", { scale: 1, duration: 0.18 }, 7.66);
+      tl.to("#s5-beat2", { opacity: 0, duration: 0.2 }, 8.05);
+
+      // ------------- beat 3 (8.1-9.85): tear a corner off her drawing
+      tl.fromTo("#s5-beat3", { opacity: 0, rotateY: -22, scale: 0.94 }, { opacity: 1, rotateY: 0, scale: 1, duration: 0.34, ease: "power2.out" }, 8.1);
+      tl.fromTo("#s5-draw", { y: 50, rotate: -3 }, { y: 0, rotate: 0, duration: 0.45, ease: "power2.out" }, 8.1);
+      tl.to("#s5-draw", { rotate: 2.4, duration: 0.18, ease: "steps(2)" }, 8.75);
+      tl.to("#s5-draw", { rotate: -1.2, duration: 0.18, ease: "steps(2)" }, 8.96);
+      tl.to("#s5-p2", { opacity: 1, scale: 1.08, duration: 0.22, ease: "back.out(2)" }, 9.02);
+      tl.to("#s5-p2", { scale: 1, duration: 0.18 }, 9.26);
+      tl.to("#s5-glue", { y: -30, duration: 0.2, ease: "steps(2)" }, 9.12);
+      tl.to("#s5-glue", { y: 0, duration: 0.2, ease: "steps(2)" }, 9.34);
+      tl.to("#s5-beat3", { opacity: 0, duration: 0.2 }, 9.85);
+
+      // ------------- beat 4 (9.9-11.65): snip a square from the kurta hem
+      tl.fromTo("#s5-beat4", { opacity: 0, rotateY: -22, scale: 0.94 }, { opacity: 1, rotateY: 0, scale: 1, duration: 0.34, ease: "power2.out" }, 9.9);
+      tl.fromTo("#s5-kurta", { y: 60, rotate: 2 }, { y: 0, rotate: 0, duration: 0.45, ease: "power2.out" }, 9.9);
+      tl.fromTo("#s5-snip2", { x: -180, rotate: -16 }, { x: 0, rotate: 0, duration: 0.5, ease: "power2.out" }, 10.15);
+      tl.to("#s5-snip2", { x: 26, duration: 0.12, ease: "steps(2)" }, 10.65);
+      tl.to("#s5-snip2", { x: -6, duration: 0.12, ease: "steps(2)" }, 10.79);
+      tl.to("#s5-snip2", { x: 22, duration: 0.12, ease: "steps(2)" }, 10.93);
+      tl.to("#s5-p4", { opacity: 1, scale: 1.07, duration: 0.22, ease: "back.out(2)" }, 10.95);
+      tl.to("#s5-p4", { scale: 1, duration: 0.18 }, 11.2);
+      tl.to("#s5-beat4", { opacity: 0, duration: 0.2 }, 11.65);
+
+      // ------------- beat 5 (11.7-13.45): tape crosses like bandages
+      tl.to("#s5-t1", { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 11.75);
+      tl.to("#s5-t2", { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 12.2);
+      tl.to("#s5-t3", { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 12.65);
+      tl.to("#s5-t1", { rotate: 2, duration: 0.12, ease: "steps(2)" }, 11.95);
+      tl.to("#s5-t2", { rotate: 4, duration: 0.12, ease: "steps(2)" }, 12.4);
+      tl.to("#s5-hl", { x: 120, y: -60, duration: 0.5, ease: "power2.inOut" }, 11.8);
+      tl.to("#s5-hr", { x: -120, y: 40, duration: 0.5, ease: "power2.inOut" }, 12.2);
+
+      // ------------- beat 6 (13.5-15.3): new thread, fourth bow
+      tl.to("#s5-threadline", { opacity: 0.9, duration: 0.3 }, 13.55);
+      tl.to("#s5-threadline", { attr: { x1: 940, y1: 600 }, duration: 0.7, ease: "power2.out" }, 13.7);
+      tl.to("#s5-p5", { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 14.35);
+      tl.to("#s5-flat", { rotation: 0.8, duration: 0.3, ease: "steps(2)" }, 14.4);
+      tl.to("#s5-hl", { x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, 14.3);
+      tl.to("#s5-hr", { x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, 14.3);
+
+      // ------------- the finished kite, the mirror, the droop
+      tl.to("#s5-flat .ftorn", { opacity: 0, duration: 0 }, 15.3);
+      tl.to("#s5-flat .fbody", { opacity: 1, duration: 0 }, 15.3);
+      tl.to(".pat", { opacity: 0, duration: 0 }, 15.3);
+      tl.to("#s5-threadline", { opacity: 0, duration: 0.2 }, 15.3);
+      tl.to("#s5-flat", { rotation: 0, duration: 0.3 }, 15.3);
+      feyes("half", 15.3);
+      feyes("open", 15.9);
+      tl.fromTo("#s5-mirror", { opacity: 0, x: 240, rotate: 14, scale: 0.9 }, { opacity: 1, x: 0, rotate: 6, scale: 1, duration: 0.5, ease: "power3.out" }, 15.35);
+      tl.to("#s5-mirror", { y: -14, duration: 2.2, ease: "sine.inOut" }, 15.9);
+      // tail droops
+      var segs = document.querySelectorAll("#s5-flat .fcl");
+      for (i = 0; i < 3; i++) {
+        tl.to(segs[i], { rotation: i % 2 ? 5 : -5, scaleY: 0.9, duration: 0.7, ease: "power2.out", transformOrigin: "50% 0%" }, 16.15 + i * 0.08);
+      }
+      tl.to("#s5-hl", { x: -80, y: 120, opacity: 0, duration: 0.5, ease: "power2.in" }, 16.2);
+      tl.to("#s5-hr", { x: 80, y: 120, opacity: 0, duration: 0.5, ease: "power2.in" }, 16.2);
+
+      // the nose tap
+      tl.fromTo("#s5-tap", { opacity: 0, x: 260, y: 80, rotate: -18 }, { opacity: 1, x: 0, y: 0, rotate: 0, duration: 0.34, ease: "power3.out" }, 16.75);
+      tl.to("#s5-flat", { y: 10, duration: 0.1, ease: "steps(2)" }, 17.14);
+      tl.to("#s5-flat", { y: 0, duration: 0.16, ease: "steps(2)" }, 17.26);
+      tl.to("#s5-tap", { y: -90, opacity: 0, duration: 0.3, ease: "power2.in" }, 17.45);
+
+      // tail wags again at the tap
+      for (i = 0; i < 3; i++) {
+        tl.to(segs[i], { scaleY: 1, rotation: i % 2 ? 12 : -12, duration: 0.28, ease: "sine.inOut" }, 17.16 + i * 0.05);
+      }
+
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>
